@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
+      attestations: read
     outputs:
       run: ${{ steps.candidate.outputs.run-id }}
     steps:
@@ -48,6 +50,8 @@ jobs:
     environment: sdk-candidate-pr
     permissions:
       contents: read
+      actions: read
+      attestations: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
