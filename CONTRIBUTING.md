@@ -23,3 +23,9 @@ Code coverage information is written to `/coverage`.
 [1]: https://github.com/plaid/plaid-node
 [2]: https://plaid.com
 [3]: https://github.com/plaid/plaid-openapi
+
+## Reviewing a generated SDK candidate
+
+Run **Review a generated Node SDK candidate** from `master` with the source workflow run number to verify its signed package and source patch. The default dispatch only verifies. Check the proposed version and breaking changes, exported types, and changelog before approving an SDK candidate.
+
+Maintainers can opt into draft PR creation with `NODE_SDK_OPEN_CANDIDATES=true`. Configure the `sdk-candidate-pr` environment for `master` with the creator App's `SDK_CANDIDATE_APP_CLIENT_ID`, `SDK_CANDIDATE_APP_SLUG` and secret `SDK_CANDIDATE_APP_PRIVATE_KEY`. Grant that App contents and pull request write access only on this SDK repository. A manual dispatch then accepts **Open a draft PR**, and the hourly check looks for new signed candidates.

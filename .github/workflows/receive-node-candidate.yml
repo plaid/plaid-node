@@ -1,0 +1,73 @@
+name: Review a generated Node SDK candidate
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Successful Node candidate run in plaid/plaid-openapi (blank selects the latest)
+        required: false
+        type: string
+      open_pr:
+        description: Open a draft PR for the verified candidate
+        type: boolean
+        default: false
+  schedule:
+    - cron: '37 * * * *'
+permissions: {}
+concurrency:
+  group: node-sdk-candidate
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'plaid/plaid-node' && github.ref == 'refs/heads/master' &&
+      (github.event_name == 'workflow_dispatch' || vars.NODE_SDK_OPEN_CANDIDATES == 'true')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.candidate.outputs.run-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: plaid/plaid-openapi/pipeline/candidates/receive@ce293166068101a08c934e26378404eca2135650
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          language: node
+          run-id: ${{ inputs.source_run }}
+          mode: verify
+
+  propose:
+    needs: verify
+    if: >-
+      needs.verify.outputs.run != '' && vars.NODE_SDK_OPEN_CANDIDATES == 'true' &&
+      (github.event_name == 'schedule' || inputs.open_pr)
+    runs-on: ubuntu-24.04
+    environment: sdk-candidate-pr
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        id: app
+        with:
+          client-id: ${{ vars.SDK_CANDIDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SDK_CANDIDATE_APP_PRIVATE_KEY }}
+          owner: plaid
+          repositories: plaid-node
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: plaid/plaid-openapi/pipeline/candidates/receive@ce293166068101a08c934e26378404eca2135650
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          EXPECTED_APP_SLUG: ${{ vars.SDK_CANDIDATE_APP_SLUG }}
+        with:
+          language: node
+          run-id: ${{ needs.verify.outputs.run }}
+          mode: open
