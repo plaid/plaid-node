@@ -1,0 +1,41 @@
+name: Auto-merge a verified Node SDK candidate
+on:
+  status:
+  schedule:
+    - cron: '12 * * * *'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Optional candidate PR number (blank discovers the open ready candidate)
+        required: false
+        type: string
+      merge:
+        description: Merge the verified non-breaking candidate when SDK_AUTOMERGE_ENABLED is true
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: merge-node-sdk-candidate
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: >-
+      github.repository == 'plaid/plaid-node' && github.ref == 'refs/heads/master' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (vars.SDK_AUTOMERGE_ENABLED == 'true' &&
+        (github.event_name == 'schedule' ||
+         (github.event_name == 'status' && github.event.context == 'ci/circleci: build' && github.event.state == 'success'))))
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: read
+      attestations: read
+    uses: plaid/plaid-openapi/.github/workflows/merge-sdk-candidate.yml@6a29dd1df1035a8caa4af8878881d1542cbf0c75
+    secrets:
+      SDK_CIRCLECI_READ_TOKEN: ${{ secrets.SDK_CIRCLECI_READ_TOKEN }}
+      SDK_MERGE_APP_PRIVATE_KEY: ${{ secrets.SDK_MERGE_APP_PRIVATE_KEY }}
+    with:
+      language: node
+      controls_commit: 6a29dd1df1035a8caa4af8878881d1542cbf0c75
+      pr: ${{ inputs.pr || '' }}
+      merge: ${{ github.event_name != 'workflow_dispatch' || inputs.merge }}
