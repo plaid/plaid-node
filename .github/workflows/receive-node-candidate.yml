@@ -20,7 +20,7 @@ jobs:
   verify:
     if: >-
       github.repository == 'plaid/plaid-node' && github.ref == 'refs/heads/master' &&
-      (github.event_name == 'workflow_dispatch' || vars.NODE_SDK_OPEN_CANDIDATES == 'true')
+      (github.event_name == 'workflow_dispatch' || vars.SDK_OPEN_CANDIDATES == 'true')
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: plaid/plaid-openapi/pipeline/candidates/receive@6a29dd1df1035a8caa4af8878881d1542cbf0c75
+      - uses: plaid/plaid-openapi/pipeline/candidates/receive@2dc7e00c79faa1745d94e8093ebb41a35a351ef1
         id: candidate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,7 +44,7 @@ jobs:
   propose:
     needs: verify
     if: >-
-      needs.verify.outputs.run != '' && vars.NODE_SDK_OPEN_CANDIDATES == 'true' &&
+      needs.verify.outputs.run != '' && vars.SDK_OPEN_CANDIDATES == 'true' &&
       (github.event_name == 'schedule' || inputs.open_pr)
     runs-on: ubuntu-24.04
     environment: sdk-candidate-pr
@@ -65,7 +65,7 @@ jobs:
           repositories: plaid-node
           permission-contents: write
           permission-pull-requests: write
-      - uses: plaid/plaid-openapi/pipeline/candidates/receive@6a29dd1df1035a8caa4af8878881d1542cbf0c75
+      - uses: plaid/plaid-openapi/pipeline/candidates/receive@2dc7e00c79faa1745d94e8093ebb41a35a351ef1
         env:
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.app.outputs.token }}
