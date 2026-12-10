@@ -30,12 +30,12 @@ jobs:
       pull-requests: read
       statuses: read
       attestations: read
-    uses: plaid/plaid-openapi/.github/workflows/merge-sdk-candidate.yml@2dc7e00c79faa1745d94e8093ebb41a35a351ef1
+    uses: plaid/plaid-openapi/.github/workflows/merge-sdk-candidate.yml@d134bad0cc72c634d0b9b4dfee3855b99bb44f79
     secrets:
       SDK_CIRCLECI_READ_TOKEN: ${{ secrets.SDK_CIRCLECI_READ_TOKEN }}
       SDK_MERGE_APP_PRIVATE_KEY: ${{ secrets.SDK_MERGE_APP_PRIVATE_KEY }}
     with:
       language: node
-      controls_commit: 2dc7e00c79faa1745d94e8093ebb41a35a351ef1
+      controls_commit: d134bad0cc72c634d0b9b4dfee3855b99bb44f79
       pr: ${{ inputs.pr || '' }}
       merge: ${{ github.event_name != 'workflow_dispatch' || inputs.merge }}

@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: plaid/plaid-openapi/pipeline/candidates/receive@2dc7e00c79faa1745d94e8093ebb41a35a351ef1
+      - uses: plaid/plaid-openapi/pipeline/candidates/receive@d134bad0cc72c634d0b9b4dfee3855b99bb44f79
         id: candidate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +65,7 @@ jobs:
           repositories: plaid-node
           permission-contents: write
           permission-pull-requests: write
-      - uses: plaid/plaid-openapi/pipeline/candidates/receive@2dc7e00c79faa1745d94e8093ebb41a35a351ef1
+      - uses: plaid/plaid-openapi/pipeline/candidates/receive@d134bad0cc72c634d0b9b4dfee3855b99bb44f79
         env:
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.app.outputs.token }}

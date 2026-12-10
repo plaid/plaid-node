@@ -25,7 +25,7 @@ jobs:
        (vars.SDK_SIGNED_TAGS_ENABLED == 'true' && github.event.pull_request.merged &&
         github.event.pull_request.head.repo.full_name == github.repository &&
         startsWith(github.event.pull_request.head.ref, 'sdk-candidate/node/')))
-    uses: plaid/plaid-openapi/.github/workflows/tag-sdk-candidate.yml@2dc7e00c79faa1745d94e8093ebb41a35a351ef1
+    uses: plaid/plaid-openapi/.github/workflows/tag-sdk-candidate.yml@d134bad0cc72c634d0b9b4dfee3855b99bb44f79
     secrets:
       SDK_CIRCLECI_READ_TOKEN: ${{ secrets.SDK_CIRCLECI_READ_TOKEN }}
       SDK_RELEASE_APP_PRIVATE_KEY: ${{ secrets.SDK_RELEASE_APP_PRIVATE_KEY }}
@@ -38,5 +38,5 @@ jobs:
     with:
       language: node
       pr: ${{ inputs.pr || format('{0}', github.event.pull_request.number) }}
-      controls_commit: 2dc7e00c79faa1745d94e8093ebb41a35a351ef1
+      controls_commit: d134bad0cc72c634d0b9b4dfee3855b99bb44f79
       publish: ${{ github.event_name == 'pull_request' || inputs.publish }}
