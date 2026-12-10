@@ -39,4 +39,4 @@ jobs:
       language: node
       pr: ${{ inputs.pr || format('{0}', github.event.pull_request.number) }}
       controls_commit: d134bad0cc72c634d0b9b4dfee3855b99bb44f79
-      publish: ${{ github.event_name == 'pull_request' || inputs.publish }}
+      publish: ${{ github.event_name == 'pull_request_target' || inputs.publish }}
