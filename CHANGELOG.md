@@ -1,5 +1,13 @@
 See full changelog for the OpenAPI schema (OAS) [here](https://github.com/plaid/plaid-openapi/blob/master/CHANGELOG.md).
 
+# 52.1.0
+- Update both clients to [OpenAPI 2020-09-14_1.822.3](https://github.com/plaid/plaid-openapi/blob/9afd694054b8eaad37040f3f668a6ecadb8da47f/CHANGELOG.md).
+
+## OpenAPI Schema Changes
+### 2020-09-14_1.822.3
+
+- Add `PENDING_EXPIRATION` to the webhooks `/sandbox/item/fire_webhook` can fire.
+
 # 52.0.0
 - Updating to OAS 2020-09-14_1.822.2
 

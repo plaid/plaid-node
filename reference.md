@@ -3342,7 +3342,8 @@ await client.craReport.create({
     user_id: "user_id",
     products: [{
             product: "cra_base_report",
-            version: "version"
+            version: "version",
+            product: "cra_base_report"
         }],
     scope: "PLAID_NETWORK",
     decision_stage: "PREQUALIFICATION",
@@ -3414,7 +3415,8 @@ await client.craReport.get({
     user_id: "user_id",
     products: [{
             product: "cra_qualify",
-            version: "version"
+            version: "version",
+            product: "cra_qualify"
         }],
     decision_stage: "PREQUALIFICATION",
     consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT"
@@ -6050,7 +6052,9 @@ The `/sandbox/item/fire_webhook` endpoint is used to test that code correctly ha
 
 `PENDING_DISCONNECT`: Fired when an Item will stop working in the near future (e.g. due to a planned bank migration) and must be sent through update mode to continue working.
 
-`CONSENT_UPDATED`: Fired when the user changes the consent duration at their institution and the Item's `consent_expiration_time` changes. Sandbox Items have no stored consent expiration, so the payload's `consent_expiration_time` is one year from the time the webhook is fired.
+`CONSENT_UPDATED`: Fired when the user changes the consent duration at their institution and the Item's `consent_expiration_time` changes. The payload's `consent_expiration_time` is the Item's, or one year from the time the webhook is fired if the Item has none.
+
+`PENDING_EXPIRATION`: Fired when an Item's access consent is expiring in 7 days, for Items at institutions in Europe (including the UK). The payload's `consent_expiration_time` is the Item's, or 7 days from the time the webhook is fired if the Item has none.
 
 `RECURRING_TRANSACTIONS_UPDATE`: Recurring Transactions webhook to be fired for a given Sandbox Item. If your client is not enabled for Recurring Transactions, a `SANDBOX_PRODUCT_NOT_ENABLED` error will result.
 
@@ -21231,7 +21235,8 @@ await client.servicing.subscription.create({
     scope: "PLAID_NETWORK",
     products: [{
             product: "cra_qualify",
-            version: "version"
+            version: "version",
+            product: "cra_qualify"
         }]
 });
 
