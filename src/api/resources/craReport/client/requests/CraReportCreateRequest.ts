@@ -8,7 +8,8 @@ import type * as Plaid from "../../../../index.js";
  *         user_id: "user_id",
  *         products: [{
  *                 product: "cra_base_report",
- *                 version: "version"
+ *                 version: "version",
+ *                 product: "cra_base_report"
  *             }],
  *         scope: "PLAID_NETWORK",
  *         decision_stage: "PREQUALIFICATION",

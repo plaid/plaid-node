@@ -28,6 +28,7 @@ export namespace SandboxItemFireWebhookRequest {
         UserAccountRevoked: "USER_ACCOUNT_REVOKED",
         PendingDisconnect: "PENDING_DISCONNECT",
         ConsentUpdated: "CONSENT_UPDATED",
+        PendingExpiration: "PENDING_EXPIRATION",
         RecurringTransactionsUpdate: "RECURRING_TRANSACTIONS_UPDATE",
         LoginRepaired: "LOGIN_REPAIRED",
         SyncUpdatesAvailable: "SYNC_UPDATES_AVAILABLE",

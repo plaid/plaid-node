@@ -1,0 +1,12 @@
+{
+  "breaking": false,
+  "language": "node",
+  "package_name": "plaid-52.1.0.tgz",
+  "package_sha256": "3655a4101037fa2a6e5a2d23373ab7d8f9f1c556be769081b7ae5f6efd7b74f2",
+  "patch_sha256": "f9835b33f0ee0adeb1d7a4700ee3ddc5bba5226dab1f52f55c2a4aba7ad05a93",
+  "schema_version": 2,
+  "sdk_base": "e3a2ecdb8a5c50e6966d6c0e42ffd7e009a7efff",
+  "sdk_tree": "6dce44d96ff7d9e04f9d5f03c4052d71302c6391",
+  "source_commit": "9afd694054b8eaad37040f3f668a6ecadb8da47f",
+  "version": "52.1.0"
+}
