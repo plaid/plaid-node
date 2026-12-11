@@ -28,9 +28,13 @@ jobs:
         run: npx --yes pnpm@10.33.0 install --frozen-lockfile
       - name: Build both SDK entry points
         run: npx --yes pnpm@10.33.0 build
-      - name: Load plaid and plaid/legacy
+      - name: Load plaid and plaid/legacy on minimum supported Node
         run: |
           node -e 'const { PlaidClient } = require("./dist/cjs/index.js"); if (typeof PlaidClient !== "function") process.exit(1)'
           node -e 'const { PlaidApi } = require("./dist/legacy/index.js"); if (typeof PlaidApi !== "function") process.exit(1)'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+          package-manager-cache: false
       - name: Run unit tests
         run: npx --yes pnpm@10.33.0 test:unit
