@@ -35,6 +35,6 @@ jobs:
       SDK_SIGNING_PRIVATE_KEY: ${{ secrets.SDK_SIGNING_PRIVATE_KEY }}
     with:
       language: node
-      b6d67f021829071dfebc262e5f37de2a04ae333
+      controls_commit: 426d67f021829071dfebc262e5f37de2a04ae333
       pr: ${{ inputs.pr || '' }}
       publish: ${{ github.event_name == 'push' || inputs.publish }}
