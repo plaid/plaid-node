@@ -36,6 +36,6 @@ jobs:
       SDK_MERGE_APP_PRIVATE_KEY: ${{ secrets.SDK_MERGE_APP_PRIVATE_KEY }}
     with:
       language: node
-      b6d67f021829071dfebc262e5f37de2a04ae333
+      controls_commit: 426d67f021829071dfebc262e5f37de2a04ae333
       pr: ${{ inputs.pr || '' }}
       merge: ${{ github.event_name != 'workflow_dispatch' || inputs.merge }}
