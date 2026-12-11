@@ -33,11 +33,11 @@ jobs:
       checks: read
       actions: read
       attestations: read
-    uses: plaid/plaid-openapi/.github/workflows/merge-sdk-candidate.yml@8fbbccbbb5a978458a5f449f59700000680255ce
+    uses: plaid/plaid-openapi/.github/workflows/merge-sdk-candidate.yml@af943f315ec970e0ce89c25186143989c6c13956
     secrets:
       SDK_MERGE_APP_PRIVATE_KEY: ${{ secrets.SDK_MERGE_APP_PRIVATE_KEY }}
     with:
       language: node
-      controls_commit: 8fbbccbbb5a978458a5f449f59700000680255ce
+      controls_commit: af943f315ec970e0ce89c25186143989c6c13956
       pr: ${{ inputs.pr || '' }}
       merge: ${{ github.event_name != 'workflow_dispatch' || inputs.merge }}
