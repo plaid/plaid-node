@@ -1,46 +1,40 @@
-name: ci
+name: CI
 
-on: [push]
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  compile:
-    runs-on: ubuntu-latest
-
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v6
-
-      - name: Set up node
-        uses: actions/setup-node@v6
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+          package-manager-cache: false
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Compile
-        run: pnpm build
-
-  test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v6
-
-      - name: Set up node
-        uses: actions/setup-node@v6
-                
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Test
-        run: pnpm test
+        run: npx --yes pnpm@10.33.0 install --frozen-lockfile
+      - name: Build both SDK entry points
+        run: npx --yes pnpm@10.33.0 build
+      - name: Run unit and wire tests
+        run: npx --yes pnpm@10.33.0 test -- --run
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '18.20.8'
+          package-manager-cache: false
+      - name: Load plaid and plaid/legacy on minimum supported Node
+        run: |
+          node -e 'const { PlaidClient } = require("./dist/cjs/index.js"); if (typeof PlaidClient !== "function") process.exit(1)'
+          node -e 'const { PlaidApi } = require("./dist/legacy/index.js"); if (typeof PlaidApi !== "function") process.exit(1)'
