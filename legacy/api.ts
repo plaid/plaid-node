@@ -13761,7 +13761,7 @@ export interface Cause {
      */
     request_id?: string;
     /**
-     * In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.  `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object.
+     * In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.  `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR`, `CHECK_REPORT_ERROR`, or `CRA_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object.
      * @type {Array<any>}
      * @memberof Cause
      */
@@ -43750,7 +43750,7 @@ export interface LinkTokenCreateRequestCraReportParameter {
      */
     client_report_id?: string | null;
     /**
-     * The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested.
+     * The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Required when `consumer_report_permissible_purpose` is set, unless the only Plaid Check product is `cra_network_insights` or the Link token is for update mode.
      * @type {number}
      * @memberof LinkTokenCreateRequestCraReportParameter
      */
@@ -44234,15 +44234,16 @@ export interface LinkTokenCreateResponse {
     user_id?: string;
 }
 /**
- * Configuration parameters for EU flows
+ * Deprecated. Configured Modular Link, which is no longer supported.
  * @export
  * @interface LinkTokenEUConfig
  */
 export interface LinkTokenEUConfig {
     /**
-     * If `true`, open Link without an initial UI. Defaults to `false`.
+     * Deprecated. Opened Link in Modular Link mode, without an initial UI. Modular Link is no longer supported.
      * @type {boolean}
      * @memberof LinkTokenEUConfig
+     * @deprecated
      */
     headless?: boolean;
 }
@@ -51683,7 +51684,7 @@ export interface PlaidError {
      */
     request_id?: string;
     /**
-     * In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.  `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR` or `CHECK_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object.
+     * In this product, a request can pertain to more than one Item. If an error is returned for such a request, `causes` will return an array of errors containing a breakdown of these errors on the individual Item level, if any can be identified.  `causes` will be provided for the `error_type` `ASSET_REPORT_ERROR`, `CHECK_REPORT_ERROR`, or `CRA_REPORT_ERROR`, and for the `USER_ERROR` codes `USER_ITEM_ASSOCIATION_FAILED` and `USER_ITEM_REMOVAL_FAILED`. `causes` will also not be populated inside an error nested within a `warning` object.
      * @type {Array<any>}
      * @memberof PlaidError
      */
@@ -65040,7 +65041,7 @@ export interface TransferAuthorizationCreateRequest {
      */
     ruleset_key?: string | null;
     /**
-     * A free-form map of client-supplied risk-relevant context for this authorization. Plaid may use these attributes to inform future versions of our risk models.  The following limitations apply: Keys must match the regular expression `^[A-Za-z0-9_.-]{1,40}$` Values must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side) Maximum of 50 key/value pairs Maximum value length of 500 characters  Do not include personally identifiable information or other sensitive data. 
+     * A free-form map of client-supplied risk-relevant context for this authorization. For guarantee requests, Plaid uses these attributes when evaluating the guarantee. Plaid may also use them to inform future versions of its risk models.  The following limitations apply: Keys must match the regular expression `^[A-Za-z0-9_.-]{1,40}$` Values must be strings (no nested objects, arrays, numbers, or booleans allowed; stringify non-string values client-side) Maximum of 50 key/value pairs Maximum value length of 500 characters  Do not include personally identifiable information or other sensitive data. 
      * @type {{ [key: string]: string; }}
      * @memberof TransferAuthorizationCreateRequest
      */
@@ -65121,7 +65122,7 @@ export enum TransferAuthorizationDecisionRationaleCode {
 }
 
 /**
- * Information about the device being used to initiate the authorization. These fields are not currently incorporated into the risk check.
+ * Information about the device being used to initiate the authorization. Plaid sends these fields to its risk evaluation for the authorization, including guarantee decisions.
  * @export
  * @interface TransferAuthorizationDevice
  */
@@ -65320,7 +65321,7 @@ export enum TransferAuthorizationRiskLevel {
 }
 
 /**
- * Typed attributes of the end user that Plaid models directly in transfer authorization decisioning. Use `custom_attributes` for any other risk-relevant context. 
+ * Typed attributes of the end user that Plaid uses when evaluating a guarantee request. Use `custom_attributes` for any other risk-relevant context. 
  * @export
  * @interface TransferAuthorizationUserAttributes
  */
@@ -89330,7 +89331,7 @@ export const PlaidApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.
+         * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.  This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.
          * @summary Report a return recovery
          * @param {TransferReturnRecoverRequest} transferReturnRecoverRequest 
          * @param {*} [options] Override http request option.
@@ -94800,7 +94801,7 @@ export const PlaidApiFp = function(configuration?: Configuration) {
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
-         * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.
+         * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.  This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.
          * @summary Report a return recovery
          * @param {TransferReturnRecoverRequest} transferReturnRecoverRequest 
          * @param {*} [options] Override http request option.
@@ -98373,7 +98374,7 @@ export const PlaidApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.transferRepaymentReturnList(transferRepaymentReturnListRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.
+         * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.  This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.
          * @summary Report a return recovery
          * @param {TransferReturnRecoverRequest} transferReturnRecoverRequest 
          * @param {*} [options] Override http request option.
@@ -102510,7 +102511,7 @@ export class PlaidApi extends BaseAPI {
     }
 
     /**
-     * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.
+     * Use the `/transfer/return/recover` endpoint to notify Plaid that you have recovered some or all of the loss on a returned guaranteed transfer.  Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.  This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.
      * @summary Report a return recovery
      * @param {TransferReturnRecoverRequest} transferReturnRecoverRequest 
      * @param {*} [options] Override http request option.
