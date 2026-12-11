@@ -1,6 +1,8 @@
 name: Auto-merge a verified Node SDK candidate
 on:
-  status:
+  workflow_run:
+    workflows: ['CI']
+    types: [completed]
   schedule:
     - cron: '12 * * * *'
   workflow_dispatch:
@@ -24,18 +26,18 @@ jobs:
       (github.event_name == 'workflow_dispatch' ||
        (vars.SDK_AUTOMERGE_ENABLED == 'true' &&
         (github.event_name == 'schedule' ||
-         (github.event_name == 'status' && github.event.context == 'ci/circleci: build' && github.event.state == 'success'))))
+         (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'))))
     permissions:
       contents: read
       pull-requests: read
-      statuses: read
+      checks: read
+      actions: read
       attestations: read
-    uses: plaid/plaid-openapi/.github/workflows/merge-sdk-candidate.yml@426d67f021829071dfebc262e5f37de2a04ae333
+    uses: plaid/plaid-openapi/.github/workflows/merge-sdk-candidate.yml@8fbbccbbb5a978458a5f449f59700000680255ce
     secrets:
-      SDK_CIRCLECI_READ_TOKEN: ${{ secrets.SDK_CIRCLECI_READ_TOKEN }}
       SDK_MERGE_APP_PRIVATE_KEY: ${{ secrets.SDK_MERGE_APP_PRIVATE_KEY }}
     with:
       language: node
-      controls_commit: 426d67f021829071dfebc262e5f37de2a04ae333
+      controls_commit: 8fbbccbbb5a978458a5f449f59700000680255ce
       pr: ${{ inputs.pr || '' }}
       merge: ${{ github.event_name != 'workflow_dispatch' || inputs.merge }}
