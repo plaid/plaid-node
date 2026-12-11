@@ -1,12 +1,12 @@
 {
   "breaking": false,
   "language": "node",
-  "package_name": "plaid-52.1.0.tgz",
-  "package_sha256": "3655a4101037fa2a6e5a2d23373ab7d8f9f1c556be769081b7ae5f6efd7b74f2",
-  "patch_sha256": "f9835b33f0ee0adeb1d7a4700ee3ddc5bba5226dab1f52f55c2a4aba7ad05a93",
+  "package_name": "plaid-52.2.0.tgz",
+  "package_sha256": "90560d5d3ed1aa83ec00550628b092a139ddbbd1c78292d67b1de041c52e17a1",
+  "patch_sha256": "3e4c226191400f3be790d03a20c18816fc4f39a33039f29920b6e9281d18888b",
   "schema_version": 2,
-  "sdk_base": "e3a2ecdb8a5c50e6966d6c0e42ffd7e009a7efff",
-  "sdk_tree": "6dce44d96ff7d9e04f9d5f03c4052d71302c6391",
-  "source_commit": "9afd694054b8eaad37040f3f668a6ecadb8da47f",
-  "version": "52.1.0"
+  "sdk_base": "f775a632281ec466f64732eba44c4a367f9dbb00",
+  "sdk_tree": "f1e207e05c0334c6c3b7854d904926d4fbfbd2d0",
+  "source_commit": "2da9016c964c788e25c3ca8e0e5e5dbe9b7f5679",
+  "version": "52.2.0"
 }

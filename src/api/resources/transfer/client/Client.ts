@@ -691,6 +691,8 @@ export class TransferClient {
      *
      * Recovery can be reported in full or in parts; the sum of recovered amounts across calls cannot exceed the guaranteed amount of the original transfer.
      *
+     * This endpoint is available only if joint return recovery is enabled for your client. To enable it, contact your account manager.
+     *
      * @param {Plaid.TransferReturnRecoverRequest} request
      * @param {TransferClient.RequestOptions} requestOptions - Request-specific configuration.
      *

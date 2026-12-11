@@ -96,7 +96,7 @@ export class Configuration {
         if(!this.baseOptions) this.baseOptions = {};
         if(!this.baseOptions.headers) this.baseOptions.headers = {};
         this.baseOptions.headers = {
-          ['User-Agent']: `Plaid Node v52.1.0 (Legacy)`,
+          ['User-Agent']: `Plaid Node v52.2.0 (Legacy)`,
           ['Plaid-Version']: '2020-09-14',
           ...this.baseOptions.headers,
         }
