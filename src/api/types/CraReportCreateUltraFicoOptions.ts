@@ -8,7 +8,7 @@ import type * as Plaid from "../index.js";
 export interface CraReportCreateUltraFicoOptions {
     /** The FICO-provided identifier for the lender, sometimes called the Lender Org ID. */
     fico_lender_id: string;
-    /** Client-generated identifier for the application across FICO systems. */
+    /** Client-generated identifier for the application across FICO systems. Maximum length is 40 bytes. */
     lender_application_id: string;
     /** The UltraFICO scoring requests to evaluate. */
     ultrafico_score_requests: Plaid.CraReportCreateUltraFicoScoreRequest[];

@@ -40,6 +40,7 @@ export interface TransactionStream {
     /** Indicates whether the transaction stream is still live. */
     is_active: boolean;
     status: Plaid.TransactionStreamStatus;
+    /** The category of the transaction stream. Plaid maps it from the stream's legacy category instead of predicting it with a model, so `confidence_level` is always `UNKNOWN`. `version` is the taxonomy version of the returned category. If `v2` is requested and the category can't be mapped to the `v2` taxonomy, `version` is `v1`. */
     personal_finance_category?: (Plaid.PersonalFinanceCategory | null) | undefined;
     /** As the ability to modify transactions streams has been discontinued, this field will always be `false`. */
     is_user_modified: boolean;

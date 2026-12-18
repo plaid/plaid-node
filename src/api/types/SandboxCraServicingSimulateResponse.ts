@@ -6,7 +6,7 @@ import type * as Plaid from "../index.js";
  * SandboxCraServicingSimulateResponse defines the response schema for `/sandbox/cra/servicing/simulate`
  */
 export interface SandboxCraServicingSimulateResponse {
-    /** The `cra-report` token for the seeded snapshot. Pin as `report_id` on `/cra/check_report/base_report/get` or `/cra/check_report/income_insights/get`. Omitted when `error_webhook_code` was used. */
+    /** The `cra-report` token for the seeded snapshot. Pass as `report_id` to `/cra/report/get` with `decision_stage` set to `SERVICING`. Omitted when `error_webhook_code` was used. */
     report_id?: (string | null) | undefined;
     request_id: Plaid.RequestId;
     /** Accepts any additional properties */

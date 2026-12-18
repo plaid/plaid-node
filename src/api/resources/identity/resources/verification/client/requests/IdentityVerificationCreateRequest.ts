@@ -11,6 +11,7 @@ import type * as Plaid from "../../../../../../index.js";
  *     }
  */
 export interface IdentityVerificationCreateRequest {
+    /** A unique ID that identifies the end user in your system. Either a `user_id` or the `client_user_id` must be provided. This ID can also be used to associate user-specific data from other Plaid products. Financial Account Matching requires this field and the `/link/token/create` `client_user_id` to be consistent. Personally identifiable information, such as an email address or phone number, should not be used in the `client_user_id`. */
     client_user_id?: Plaid.ClientUserId;
     user_id?: Plaid.PlaidUserId;
     /** A flag specifying whether you would like Plaid to expose a shareable URL for the verification being created. */

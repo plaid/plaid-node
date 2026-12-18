@@ -12,6 +12,26 @@ export interface CraCreditProfileLendScore {
     variant: string;
     /** Human-readable description of why the LendScore could not be computed. */
     error_reason: string | null;
+    /**
+     * The error code explaining why the LendScore could not be computed. `null` on success. Possible values:
+     *
+     * `INSUFFICIENT_TRANSACTION_HISTORY_30D`: User must have at least 30 days of transaction history
+     *
+     * `INSUFFICIENT_TRANSACTIONS_30D`: User must have at least 1 transaction in the past 30 days
+     *
+     * `INSUFFICIENT_INFLOW_TRANSACTIONS_30D`: User must have at least 1 inflow transaction in the past 30 days
+     *
+     * `INSUFFICIENT_INFLOW_TRANSACTIONS_180D`: User must have at least 2 inflow transactions in the past 180 days
+     *
+     * `INSUFFICIENT_OUTFLOW_TRANSACTIONS_30D`: User must have at least 2 outflow transactions in the past 30 days
+     *
+     * `INSUFFICIENT_OUTFLOW_TRANSACTIONS_180D`: User must have at least 4 outflow transactions in the past 180 days
+     *
+     * `BALANCE_UNAVAILABLE`: Balance unavailable for one or more of the user's accounts
+     *
+     * Other failures return `PRODUCT_GENERATION_FAILED`. New codes may be added over time, so treat an unrecognized value as a generic failure.
+     */
+    error_code: string | null;
     /** Accepts any additional properties */
     [key: string]: any;
 }

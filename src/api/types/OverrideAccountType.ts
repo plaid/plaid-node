@@ -13,7 +13,7 @@
  *
  * `other:` Non-specified account type
  *
- * See the [Account type schema](https://plaid.com/docs/api/accounts#account-type-schema) for a full listing of account types and corresponding subtypes.
+ * Sandbox supports only some of the type and subtype pairs in the [Account type schema](https://plaid.com/docs/api/accounts#account-type-schema). For example, Sandbox doesn't support a `loan` account with the `buy now pay later` or `other` subtype.
  */
 export const OverrideAccountType = {
     Investment: "investment",

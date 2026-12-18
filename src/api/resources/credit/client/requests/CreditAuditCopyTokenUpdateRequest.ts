@@ -12,6 +12,6 @@ import type * as Plaid from "../../../../index.js";
 export interface CreditAuditCopyTokenUpdateRequest {
     /** The `audit_copy_token` you would like to update. */
     audit_copy_token: string;
-    /** Array of tokens which the specified Audit Copy Token will be updated with. The types of token supported are asset report token and employment report token. There can be at most 1 of each token type in the array. */
+    /** Asset Report tokens used to update the specified Audit Copy Token. You can provide at most one standard (VOA) Asset Report token and one VOE Asset Report token. */
     report_tokens: Plaid.AssetReportToken[];
 }

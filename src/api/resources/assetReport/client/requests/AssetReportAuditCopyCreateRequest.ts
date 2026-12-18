@@ -10,6 +10,6 @@ import type * as Plaid from "../../../../index.js";
  */
 export interface AssetReportAuditCopyCreateRequest {
     asset_report_token: Plaid.AssetReportToken;
-    /** The `auditor_id` of the third party with whom you would like to share the Asset Report. */
+    /** The `auditor_id` of the third party with whom you would like to share the Asset Report. If omitted, the Audit Copy is shared with both Fannie Mae and Freddie Mac. */
     auditor_id?: string;
 }

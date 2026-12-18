@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * Used to configure Sandbox test data for the Liabilities product
+ * Used to configure Sandbox test data for the Liabilities product. Without this object, Sandbox generates liability details for credit accounts and student loans. A `credit` or `student` liability on any other account type is ignored.
  */
 export interface LiabilityOverride {
     /** The type of the liability object: `credit` for a credit card, `student` for a student loan, `loan` for a closed-end loan, or `line_of_credit` for a line of credit. Mortgages are not currently supported in the custom Sandbox. */

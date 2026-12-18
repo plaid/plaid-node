@@ -6,19 +6,19 @@
 export interface CashflowReportPaymentMeta {
     /** The transaction reference number supplied by the financial institution. */
     reference_number: string | null;
-    /** The ACH PPD ID for the payer. */
+    /** The ACH PPD ID for the payer. This field is not currently populated and is always `null`. */
     ppd_id: string | null;
-    /** For transfers, the party that is receiving the transaction. */
+    /** For transfers, the party that is receiving the transaction. This field is not currently populated and is always `null`. */
     payee: string | null;
-    /** The party initiating a wire transfer. Will be `null` if the transaction is not a wire transfer. */
+    /** The party initiating a wire transfer. This field is not currently populated and is always `null`. */
     by_order_of: string | null;
-    /** For transfers, the party that is paying the transaction. */
+    /** For transfers, the party that is paying the transaction. This field is not currently populated and is always `null`. */
     payer: string | null;
     /** The type of transfer, e.g. 'ACH' */
     payment_method: string | null;
     /** The name of the payment processor */
     payment_processor: string | null;
-    /** The payer-supplied description of the transfer. */
+    /** The payer-supplied description of the transfer. This field is not currently populated and is always `null`. */
     reason: string | null;
     /** Accepts any additional properties */
     [key: string]: any;

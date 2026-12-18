@@ -3,9 +3,9 @@
 /**
  * The status of the income source.
  *
- * `ACTIVE`: The income source is active.
+ * `ACTIVE`: An income stream is active when its most recent transaction is within a set number of days of the report date. The number of days depends on the pay frequency: 8 days for `DAILY`, 15 days for `WEEKLY` or `UNKNOWN`, 23 days for `BIWEEKLY` or `SEMI_MONTHLY`, and 38 days for `MONTHLY`.
  *
- * `INACTIVE`: The income source is inactive.
+ * `INACTIVE`: An income stream is inactive when its most recent transaction is not within the number of days listed for its pay frequency under `ACTIVE`.
  *
  * `UNKNOWN`: The income source status is unknown.
  */

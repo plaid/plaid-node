@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * Fired when generation finishes for a Consumer Report requested via `/cra/report/create` or a Link session configured with `cra_report_parameter`, whether every requested product was generated, only some were, or none were. `successful_products` and `failed_products` indicate which products were generated, and `error_code` is populated when every product failed. Call `/cra/report/get` for the generated products and for error details on failed products.
+ * Fired when generation finishes for a Consumer Report requested via `/cra/report/create` or a Link session configured with `cra_report_parameter`, whether every requested product was generated, only some were, or none were. `successful_products` and `failed_products` indicate which products were generated, and `error_code` is populated when every product failed. Call `/cra/report/get` for the generated products and for error details on failed products. If every product you request failed, `/cra/report/get` returns a `PRODUCT_GENERATION_FAILED` error instead.
  */
 export interface CraReportReadyWebhook {
     /** `CRA_REPORT` */
@@ -21,7 +21,7 @@ export interface CraReportReadyWebhook {
     scope: Plaid.CraReportScope;
     /** Specifies a list of products that have successfully been generated for the report. */
     successful_products: Plaid.CreditProduct[];
-    /** Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's `errors` when calling `/cra/report/get`. */
+    /** Specifies a list of products that have failed to generate for the report. Additional detail on what caused the failure can be found in the product's `errors` when calling `/cra/report/get` with at least one product that succeeded. */
     failed_products: Plaid.CreditProduct[];
     /** The timestamp when the products were generated, in ISO 8601 format. Null if there are no successful products. */
     generated_time: string | null;

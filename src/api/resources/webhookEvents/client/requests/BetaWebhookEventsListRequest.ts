@@ -27,11 +27,11 @@ export interface BetaWebhookEventsListRequest {
     start_time?: string | null;
     /** The maximum number of webhook events to return. Fewer events may be returned even when more are available; use `has_more` to determine whether to request another page. */
     count?: number | null;
-    /** Return only events with these webhook types, for example `ITEM`. Case-sensitive. */
+    /** Return only events with these webhook types, for example `ITEM`. Case-sensitive. Up to 10 values. */
     webhook_types?: string[];
-    /** Return only events with these webhook codes, for example `ERROR`. Case-sensitive. */
+    /** Return only events with these webhook codes, for example `ERROR`. Case-sensitive. Up to 10 values. */
     webhook_codes?: string[];
-    /** Return only events for these Items. */
+    /** Return only events for these Items. Up to 100 Item IDs. */
     item_ids?: string[];
     /** Return only events with these delivery statuses. */
     delivery_statuses?: Plaid.WebhookEventDeliveryStatus[];

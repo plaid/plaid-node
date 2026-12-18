@@ -22,7 +22,7 @@ export interface TransferLedgerEvent {
     pending_balance: string;
     /** The new available balance after this event. */
     available_balance: string;
-    /** The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, or `manual_adjustment`. */
+    /** The type of ledger event. One of `transfer`, `refund`, `deposit`, `withdrawal`, `distribution`, `manual_adjustment`, or `reinitiation`. `reinitiation` events come from Plaid reinitiating a returned transfer. */
     type: string;
     /** The datetime when this ledger event occurred. */
     timestamp: string;

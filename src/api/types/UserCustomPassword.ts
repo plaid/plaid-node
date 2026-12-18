@@ -45,6 +45,7 @@ export interface UserCustomPassword {
      * `"USER_SETUP_REQUIRED"`
      */
     force_error?: string | undefined;
+    force_product_error?: Plaid.SandboxForceProductError | undefined;
     /** Accepts any additional properties */
     [key: string]: any;
 }

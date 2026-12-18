@@ -5,5 +5,6 @@ export const WatchlistScreeningStatus = {
     Rejected: "rejected",
     PendingReview: "pending_review",
     Cleared: "cleared",
+    Processing: "processing",
 } as const;
 export type WatchlistScreeningStatus = (typeof WatchlistScreeningStatus)[keyof typeof WatchlistScreeningStatus];

@@ -8,7 +8,7 @@ import type * as Plaid from "../index.js";
 export interface Address {
     data: Plaid.AddressData;
     /** When `true`, identifies the address as the primary address on an account. */
-    primary?: boolean | undefined;
+    primary: boolean;
     /** Accepts any additional properties */
     [key: string]: any;
 }

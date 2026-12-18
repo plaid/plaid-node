@@ -33,24 +33,7 @@ describe("CheckReportClient", () => {
                                 official_name: "Plaid Checking Account",
                                 subtype: "checking",
                                 type: "depository",
-                                owners: [
-                                    {
-                                        names: ["names"],
-                                        phone_numbers: [{ data: "data", primary: true, type: "home" }],
-                                        emails: [{ data: "data", primary: true, type: "primary" }],
-                                        addresses: [
-                                            {
-                                                data: {
-                                                    city: null,
-                                                    region: null,
-                                                    street: null,
-                                                    postal_code: null,
-                                                    country: null,
-                                                },
-                                            },
-                                        ],
-                                    },
-                                ],
+                                owners: [{ names: null, phone_numbers: null, emails: null, addresses: null }],
                                 consumer_disputes: [
                                     {
                                         consumer_dispute_id: "consumer_dispute_id",
@@ -69,24 +52,7 @@ describe("CheckReportClient", () => {
                                 official_name: null,
                                 subtype: "checking",
                                 type: "depository",
-                                owners: [
-                                    {
-                                        names: ["names"],
-                                        phone_numbers: [{ data: "data", primary: true, type: "home" }],
-                                        emails: [{ data: "data", primary: true, type: "primary" }],
-                                        addresses: [
-                                            {
-                                                data: {
-                                                    city: null,
-                                                    region: null,
-                                                    street: null,
-                                                    postal_code: null,
-                                                    country: null,
-                                                },
-                                            },
-                                        ],
-                                    },
-                                ],
+                                owners: [{ names: null, phone_numbers: null, emails: null, addresses: null }],
                                 consumer_disputes: [
                                     {
                                         consumer_dispute_id: "consumer_dispute_id",
@@ -1673,24 +1639,7 @@ describe("CheckReportClient", () => {
                                 official_name: "Plaid Checking Account",
                                 subtype: "checking",
                                 type: "depository",
-                                owners: [
-                                    {
-                                        names: ["names"],
-                                        phone_numbers: [{ data: "data", primary: true, type: "home" }],
-                                        emails: [{ data: "data", primary: true, type: "primary" }],
-                                        addresses: [
-                                            {
-                                                data: {
-                                                    city: null,
-                                                    region: null,
-                                                    street: null,
-                                                    postal_code: null,
-                                                    country: null,
-                                                },
-                                            },
-                                        ],
-                                    },
-                                ],
+                                owners: [{ names: null, phone_numbers: null, emails: null, addresses: null }],
                             },
                         ],
                     },

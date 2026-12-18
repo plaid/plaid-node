@@ -327,6 +327,167 @@ describe("IssuesClient", () => {
         }).rejects.toThrow(Plaid.InternalServerError);
     });
 
+    test("getIncidentsV1 (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { incident_id: "incident_id" };
+        const rawResponseBody = {
+            incident: {
+                incident_id: "INC-12345",
+                incident_type: "CONNECTION_ERROR",
+                institutions: [{ institution_id: "ins_123", name: "Example Bank" }],
+                attribution: "DATA_PARTNER",
+                status: "INVESTIGATING",
+                title: "Connection failures at Example Bank",
+                behaviors: ["NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED", "EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES"],
+                updates: [
+                    {
+                        update_time: "2026-11-10T15:00:00Z",
+                        description: "We are investigating connection failures at Example Bank.",
+                        status: "INVESTIGATING",
+                    },
+                ],
+                open_time: "2026-11-10T15:00:00Z",
+                close_time: null,
+                impact_start_time: "2026-11-10T14:55:00Z",
+                impact_end_time: null,
+            },
+            request_id: "example-request-id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/beta/incidents/v1/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.issues.getIncidentsV1({
+            incident_id: "incident_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getIncidentsV1 (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { incident_id: "incident_id" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/beta/incidents/v1/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.issues.getIncidentsV1({
+                incident_id: "incident_id",
+            });
+        }).rejects.toThrow(Plaid.BadRequestError);
+    });
+
+    test("getIncidentsV1 (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { incident_id: "incident_id" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/beta/incidents/v1/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.issues.getIncidentsV1({
+                incident_id: "incident_id",
+            });
+        }).rejects.toThrow(Plaid.UnauthorizedError);
+    });
+
+    test("getIncidentsV1 (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { incident_id: "incident_id" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/beta/incidents/v1/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.issues.getIncidentsV1({
+                incident_id: "incident_id",
+            });
+        }).rejects.toThrow(Plaid.TooManyRequestsError);
+    });
+
+    test("getIncidentsV1 (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { incident_id: "incident_id" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/beta/incidents/v1/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.issues.getIncidentsV1({
+                incident_id: "incident_id",
+            });
+        }).rejects.toThrow(Plaid.InternalServerError);
+    });
+
     test("matchV1 (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new PlaidClient({
@@ -361,6 +522,46 @@ describe("IssuesClient", () => {
                     resolution_log: [{ resolution_time: "2024-01-15T09:30:00Z", type: "MANUAL_RESOLUTION" }],
                 },
             ],
+            incidents: [
+                {
+                    incident_id: "incident_id",
+                    incident_type: "CONNECTION_ERROR",
+                    institutions: [{ institution_id: "institution_id", name: "name" }],
+                    attribution: "DATA_PARTNER",
+                    status: "INVESTIGATING",
+                    title: "title",
+                    behaviors: ["NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"],
+                    updates: [
+                        { update_time: "2024-01-15T09:30:00Z", description: "description", status: "INVESTIGATING" },
+                    ],
+                    open_time: "2024-01-15T09:30:00Z",
+                    close_time: "2024-01-15T09:30:00Z",
+                    impact_start_time: "2024-01-15T09:30:00Z",
+                    impact_end_time: "2024-01-15T09:30:00Z",
+                },
+            ],
+            planned_maintenance: [
+                {
+                    institutions: [{ institution_id: "institution_id", name: "name" }],
+                    attribution: "DATA_PARTNER",
+                    status: "SCHEDULED",
+                    start_time: "2024-01-15T09:30:00Z",
+                    end_time: "2024-01-15T09:30:00Z",
+                    is_recurring: true,
+                    behaviors: ["NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"],
+                },
+            ],
+            announcements: [
+                {
+                    announcement_id: "announcement_id",
+                    institution_id: "institution_id",
+                    institution_name: "institution_name",
+                    title: "title",
+                    description: "description",
+                    start_time: "2024-01-15T09:30:00Z",
+                    end_time: "2024-01-15T09:30:00Z",
+                },
+            ],
             request_id: "m8MDnv9okwxFNBV",
         };
 
@@ -390,6 +591,203 @@ describe("IssuesClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { identifier_type: "ITEM_ID", identifier: "identifier" };
+        const rawResponseBody = {
+            item_id: "example-item-id",
+            issues: [
+                {
+                    issue_id: "issue_id",
+                    issue_type: "ERROR",
+                    severity: "CRITICAL",
+                    institution_id: "institution_id",
+                    institution_name: "institution_name",
+                    behaviors: ["NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"],
+                    issue_error_type: "INSTITUTION_ERROR",
+                    issue_error_code: "INSTITUTION_NOT_RESPONDING",
+                    description: "description",
+                    attribution: "USER",
+                    status: "USER_ACTION_REQUIRED",
+                    user_guidance: "user_guidance",
+                    estimated_resolution_time: "2024-01-15T09:30:00Z",
+                    start_time: "2024-01-15T09:30:00Z",
+                    end_time: "2024-01-15T09:30:00Z",
+                    impact: { affected_new_item_count: 1, affected_existing_item_count: 1 },
+                    affected_products: ["assets"],
+                    resolution_log: [{ resolution_time: "2024-01-15T09:30:00Z", type: "MANUAL_RESOLUTION" }],
+                },
+            ],
+            incidents: [
+                {
+                    incident_id: "INC-12345",
+                    incident_type: "CONNECTION_ERROR",
+                    institutions: [{ institution_id: "ins_123", name: "Example Bank" }],
+                    attribution: "DATA_PARTNER",
+                    status: "INVESTIGATING",
+                    title: "Connection failures at Example Bank",
+                    behaviors: [
+                        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED",
+                        "EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES",
+                    ],
+                    updates: [
+                        {
+                            update_time: "2026-11-10T15:00:00Z",
+                            description: "We are investigating connection failures at Example Bank.",
+                            status: "INVESTIGATING",
+                        },
+                    ],
+                    open_time: "2026-11-10T15:00:00Z",
+                    close_time: null,
+                    impact_start_time: "2026-11-10T14:55:00Z",
+                    impact_end_time: null,
+                },
+            ],
+            planned_maintenance: [
+                {
+                    institutions: [{ institution_id: "institution_id", name: "name" }],
+                    attribution: "DATA_PARTNER",
+                    status: "SCHEDULED",
+                    start_time: "2024-01-15T09:30:00Z",
+                    end_time: "2024-01-15T09:30:00Z",
+                    is_recurring: true,
+                    behaviors: ["NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"],
+                },
+            ],
+            announcements: [
+                {
+                    announcement_id: "123",
+                    institution_id: "ins_123",
+                    institution_name: "Example Bank",
+                    title: "Account migration at Example Bank",
+                    description:
+                        "Some accounts are moving to a new banking platform. Affected customers will need to reconnect their accounts.",
+                    start_time: "2026-11-01T00:00:00Z",
+                    end_time: null,
+                },
+            ],
+            request_id: "example-request-id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/beta/issues/v1/match")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.issues.matchV1({
+            identifier_type: "ITEM_ID",
+            identifier: "identifier",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("matchV1 (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { identifier_type: "ITEM_ID", identifier: "identifier" };
+        const rawResponseBody = {
+            item_id: "example-item-id",
+            issues: [
+                {
+                    issue_id: "issue_id",
+                    issue_type: "ERROR",
+                    severity: "CRITICAL",
+                    institution_id: "institution_id",
+                    institution_name: "institution_name",
+                    behaviors: ["NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"],
+                    issue_error_type: "INSTITUTION_ERROR",
+                    issue_error_code: "INSTITUTION_NOT_RESPONDING",
+                    description: "description",
+                    attribution: "USER",
+                    status: "USER_ACTION_REQUIRED",
+                    user_guidance: "user_guidance",
+                    estimated_resolution_time: "2024-01-15T09:30:00Z",
+                    start_time: "2024-01-15T09:30:00Z",
+                    end_time: "2024-01-15T09:30:00Z",
+                    impact: { affected_new_item_count: 1, affected_existing_item_count: 1 },
+                    affected_products: ["assets"],
+                    resolution_log: [{ resolution_time: "2024-01-15T09:30:00Z", type: "MANUAL_RESOLUTION" }],
+                },
+            ],
+            incidents: [
+                {
+                    incident_id: "incident_id",
+                    incident_type: "CONNECTION_ERROR",
+                    institutions: [{ institution_id: "institution_id", name: "name" }],
+                    attribution: "DATA_PARTNER",
+                    status: "INVESTIGATING",
+                    title: "title",
+                    behaviors: ["NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED"],
+                    updates: [
+                        { update_time: "2024-01-15T09:30:00Z", description: "description", status: "INVESTIGATING" },
+                    ],
+                    open_time: "2024-01-15T09:30:00Z",
+                    close_time: "2024-01-15T09:30:00Z",
+                    impact_start_time: "2024-01-15T09:30:00Z",
+                    impact_end_time: "2024-01-15T09:30:00Z",
+                },
+            ],
+            planned_maintenance: [
+                {
+                    institutions: [{ institution_id: "ins_123", name: "Example Bank" }],
+                    attribution: "DATA_PARTNER",
+                    status: "SCHEDULED",
+                    start_time: "2026-11-11T05:00:00Z",
+                    end_time: "2026-11-11T07:00:00Z",
+                    is_recurring: true,
+                    behaviors: [
+                        "NEW_CONNECTIONS_CANNOT_BE_ESTABLISHED",
+                        "EXISTING_CONNECTIONS_WILL_NOT_RECEIVE_UPDATES",
+                    ],
+                },
+            ],
+            announcements: [
+                {
+                    announcement_id: "announcement_id",
+                    institution_id: "institution_id",
+                    institution_name: "institution_name",
+                    title: "title",
+                    description: "description",
+                    start_time: "2024-01-15T09:30:00Z",
+                    end_time: "2024-01-15T09:30:00Z",
+                },
+            ],
+            request_id: "example-request-id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/beta/issues/v1/match")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.issues.matchV1({
+            identifier_type: "ITEM_ID",
+            identifier: "identifier",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("matchV1 (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { identifier_type: "ITEM_ID", identifier: "identifier" };
         const rawResponseBody = null;
 
         server
@@ -409,7 +807,7 @@ describe("IssuesClient", () => {
         }).rejects.toThrow(Plaid.BadRequestError);
     });
 
-    test("matchV1 (3)", async () => {
+    test("matchV1 (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new PlaidClient({
             maxRetries: 0,
@@ -438,7 +836,7 @@ describe("IssuesClient", () => {
         }).rejects.toThrow(Plaid.UnauthorizedError);
     });
 
-    test("matchV1 (4)", async () => {
+    test("matchV1 (6)", async () => {
         const server = mockServerPool.createServer();
         const client = new PlaidClient({
             maxRetries: 0,
@@ -467,7 +865,7 @@ describe("IssuesClient", () => {
         }).rejects.toThrow(Plaid.TooManyRequestsError);
     });
 
-    test("matchV1 (5)", async () => {
+    test("matchV1 (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new PlaidClient({
             maxRetries: 0,

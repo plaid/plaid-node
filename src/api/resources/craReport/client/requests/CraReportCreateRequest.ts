@@ -12,18 +12,19 @@ import type * as Plaid from "../../../../index.js";
  *                 product: "cra_base_report"
  *             }],
  *         scope: "PLAID_NETWORK",
- *         decision_stage: "PREQUALIFICATION",
- *         consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT"
+ *         decision_stage: "PREQUALIFICATION"
  *     }
  */
 export interface CraReportCreateRequest {
     user_id: Plaid.NewUserId;
-    /** The Plaid Check products, versions, and options to generate for the report. */
+    /** The Plaid Check products, versions, and options to generate for the report. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. */
     products: Plaid.CraReportProduct[];
     /** Determines which Items are used to generate the report. `PLAID_NETWORK` uses the Plaid Network view of the user's profile. `CLIENT_USER` uses only the Items linked by this client. */
     scope: CraReportCreateRequest.Scope;
     decision_stage: Plaid.CraReportDecisionStage;
     /**
+     * Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+     *
      * Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
      *
      * `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
@@ -40,7 +41,7 @@ export interface CraReportCreateRequest {
      *
      * `INSURANCE_UNDERWRITING`: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).
      */
-    consumer_report_permissible_purpose: CraReportCreateRequest.ConsumerReportPermissiblePurpose;
+    consumer_report_permissible_purpose?: CraReportCreateRequest.ConsumerReportPermissiblePurpose;
     /** Client-generated identifier, which can be used by lenders to track loan applications. */
     client_report_id?: string | null;
     /** The number of days of history to include in Plaid Check products. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. */
@@ -60,9 +61,12 @@ export namespace CraReportCreateRequest {
     export const Scope = {
         PlaidNetwork: "PLAID_NETWORK",
         ClientUser: "CLIENT_USER",
+        OnUs: "ON_US",
     } as const;
     export type Scope = (typeof Scope)[keyof typeof Scope];
     /**
+     * Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+     *
      * Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
      *
      * `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).

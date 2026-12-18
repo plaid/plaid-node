@@ -4,5 +4,6 @@
 export const CraReportScope = {
     PlaidNetwork: "PLAID_NETWORK",
     ClientUser: "CLIENT_USER",
+    OnUs: "ON_US",
 } as const;
 export type CraReportScope = (typeof CraReportScope)[keyof typeof CraReportScope];

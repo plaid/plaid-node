@@ -11,6 +11,7 @@ export const AccountSubtype = {
     Auto: "auto",
     Brokerage: "brokerage",
     Business: "business",
+    BuyNowPayLater: "buy now pay later",
     CashIsa: "cash isa",
     CashManagement: "cash management",
     Cd: "cd",

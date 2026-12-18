@@ -7,6 +7,6 @@
  *     }
  */
 export interface BetaIssuesV1GetRequest {
-    /** The KI- or INC-prefixed identifier of the issue to retrieve. */
+    /** The KI-prefixed identifier of the known issue to retrieve. */
     issue_id: string;
 }

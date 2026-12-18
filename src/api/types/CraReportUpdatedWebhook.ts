@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * Fired when a subscribed Consumer Report has been updated. Retrieve the updated products by calling the relevant product `/get` endpoint. A single webhook covers all Consumer Report update subscriptions; the `successful_products`/`failed_products` fields indicate which products were updated, and the `scope` field indicates the data the report was computed over.
+ * Fired when a subscribed Consumer Report has been updated. For a subscription created with a `cadence`, retrieve the updated products by calling `/cra/report/get` with `decision_stage` set to `SERVICING` and the webhook's `report_id`. For a subscription without a `cadence`, call `/cra/report/get` with the `decision_stage` and `consumer_report_permissible_purpose` that match how you will use the report. A single webhook covers all Consumer Report update subscriptions; the `successful_products`/`failed_products` fields indicate which products were updated, and the `scope` field indicates the data the report was computed over.
  */
 export interface CraReportUpdatedWebhook {
     /** `CRA_REPORT` */
@@ -14,7 +14,7 @@ export interface CraReportUpdatedWebhook {
     user_id: string;
     /** The `client_user_id` you supplied for this user when calling `/user/create`. */
     client_user_id: string;
-    /** The identifier of the Consumer Report that was updated. Pass this value to the relevant product `/get` endpoint to retrieve the updated report. */
+    /** The identifier of the Consumer Report that was updated. Pass this value as `report_id` to `/cra/report/get` to retrieve the updated report. */
     report_id?: (string | null) | undefined;
     scope: Plaid.CraReportScope;
     /** Specifies a list of products that have successfully been updated for the report. Call the product `/get` endpoint to retrieve them. */

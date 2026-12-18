@@ -12,7 +12,7 @@ export interface WatchlistScreeningIndividualUpdateRequest {
     watchlist_screening_id: Plaid.WatchlistScreeningIndividualId;
     search_terms?: Plaid.UpdateIndividualScreeningRequestSearchTerms | null;
     assignee?: Plaid.DashboardUserId;
-    status?: Plaid.WatchlistScreeningStatus;
+    status?: Plaid.UpdateWatchlistScreeningStatus;
     client_user_id?: Plaid.ClientUserId;
     reset_fields?: Plaid.WatchlistScreeningIndividualUpdateRequestResettableFieldList | null;
 }

@@ -1429,6 +1429,7 @@ describe("CreditClient", () => {
                                                         postal_code: null,
                                                         country: null,
                                                     },
+                                                    primary: true,
                                                 },
                                             ],
                                         },

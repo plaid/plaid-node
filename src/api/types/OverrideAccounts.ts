@@ -20,9 +20,9 @@ export interface OverrideAccounts {
     numbers?: Plaid.Numbers | undefined;
     /** Specify the list of transactions on the account. */
     transactions?: Plaid.TransactionOverride[] | undefined;
-    /** Specify the list of holdings on the account. */
+    /** Specify the list of holdings on the account. Sandbox doesn't generate holdings, so an `investment` account without this field returns none. */
     holdings?: Plaid.HoldingsOverride[] | undefined;
-    /** Specify the list of investment transactions on the account. */
+    /** Specify the list of investment transactions on the account. Sandbox doesn't generate investment transactions, so an `investment` account without this field returns none. */
     investment_transactions?: Plaid.InvestmentsTransactionsOverride[] | undefined;
     identity?: Plaid.OwnerOverride | undefined;
     liability?: Plaid.LiabilityOverride | undefined;

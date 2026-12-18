@@ -140,6 +140,8 @@ export interface LinkTokenCreateRequest {
     identity?: Plaid.LinkTokenCreateIdentity;
     /** If `true`, indicates that client supports linking FinanceKit / AppleCard items. Defaults to `false`. */
     financekit_supported?: boolean;
+    /** Whether the app build opening this Link token may use native passkey sign-in and creation. On iOS, set `true` only for builds whose Associated Domains entitlement includes `webcredentials:plaid.com`; omitted or `null` means `false`. On Android, omitted or `null` means native passkeys are on for apps whose package and signing certificate are registered with Plaid; set `false` to turn them off. */
+    native_passkey_supported?: boolean | null;
     /** If `true`, enable linking multiple items in the same Link session. Defaults to `false`. */
     enable_multi_item_link?: boolean;
     /** A user token generated using `/user/create`. Any Item created during the Link session will be associated with the user. Integrations that began using Plaid Protect, Multi-Item Link, or Plaid Check Consumer Report before December 10, 2025 use this field instead of the `user_id`. */

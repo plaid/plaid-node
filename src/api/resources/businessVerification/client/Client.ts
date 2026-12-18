@@ -24,7 +24,11 @@ export class BusinessVerificationClient {
     }
 
     /**
-     * Retrieve the current state of a specific business verification.
+     * Retrieve the current status and results of a business verification. After receiving a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED`, pass the payload's `business_verification_id` and call this endpoint in the Plaid environment specified in the payload.
+     *
+     * If you haven't received a webhook with a final status, poll this endpoint in the same environment as `/business_verification/create`, using the `id` from that response as `business_verification_id`. Stop polling when the top-level `status` is `success` or `failed`. A verification in `pending_review` stays there until your team reviews its screening hits in the Plaid Dashboard, so it can remain in that state much longer than automated checks take.
+     *
+     * Result objects can be `null` while checks are processing or when no result is available. Read the overall `status` and individual check results to determine the outcome.
      *
      * @param {Plaid.BusinessVerificationGetRequest} request
      * @param {BusinessVerificationClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -137,7 +141,11 @@ export class BusinessVerificationClient {
     }
 
     /**
-     * Create a new business verification to check a business's identity and risk profile.
+     * Create a business verification to check a business's identity and risk profile. Provide a published `template_id`, `client_user_id`, business name, and complete US business address. Plaid applies the active published version of the template in the requested environment. The template configures the checks, including optional website analysis and industry classification. The response identifies the applied template and version and includes `requested_checks` for the selected optional checks.
+     *
+     * Verification processing is asynchronous. A newly created verification initially has `status: active`. Save the returned `id` to look up the verification. If you subscribe to the Business Verification status event, Plaid sends a `BUSINESS_VERIFICATION` webhook with `webhook_code: STATUS_UPDATED` whenever the verification's status changes, including when it moves to `pending_review` and when it reaches `success` or `failed`. Call `/business_verification/get` to retrieve the current status and results.
+     *
+     * A duplicate create for the same client, `client_user_id`, and logical `template_id` returns HTTP 400 by default, regardless of template version. Set `is_idempotent` to `true` to return the existing verification and its originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`.
      *
      * @param {Plaid.BusinessVerificationCreateRequest} request
      * @param {BusinessVerificationClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -153,6 +161,7 @@ export class BusinessVerificationClient {
      *
      * @example
      *     await client.businessVerification.create({
+     *         template_id: "busvtmp_4FrXJvfQU3zGUR",
      *         client_user_id: "your-db-id-3b24110",
      *         business: {
      *             name: "Acme Corporation",

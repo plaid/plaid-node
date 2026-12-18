@@ -39,19 +39,17 @@ export class AccountClient {
      * @throws {@link errors.PlaidTimeoutError}
      *
      * @example
-     *     await client.user.account.getSession({
-     *         public_token: "public_token"
-     *     })
+     *     await client.user.account.getSession()
      */
     public getSession(
-        request: Plaid.user.UserAccountSessionGetRequest,
+        request: Plaid.user.UserAccountSessionGetRequest = {},
         requestOptions?: AccountClient.RequestOptions,
     ): core.HttpResponsePromise<Plaid.UserAccountSessionGetResponse> {
         return core.HttpResponsePromise.fromPromise(this.__getSession(request, requestOptions));
     }
 
     private async __getSession(
-        request: Plaid.user.UserAccountSessionGetRequest,
+        request: Plaid.user.UserAccountSessionGetRequest = {},
         requestOptions?: AccountClient.RequestOptions,
     ): Promise<core.WithRawResponse<Plaid.UserAccountSessionGetResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();

@@ -3,9 +3,9 @@
 import type * as Plaid from "../index.js";
 
 /**
- * The Qualify product at a given version. Qualify accepts no additional configuration today.
+ * Names the Home Lending Insights product at a given version.
  */
-export interface CraQualifyProductConfig {
+export interface CraHomeLendingInsightsProduct {
     version: Plaid.CraProductVersion;
     /** Accepts any additional properties */
     [key: string]: any;

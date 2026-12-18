@@ -11,7 +11,7 @@ export interface CraReportCreateUltraFicoBaseFicoScore {
     score: number;
     /** The reason codes associated with the score, in priority order. */
     reason_codes: string[];
-    /** Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. */
+    /** Whether inquiries adversely affected the score but were not represented in the reason codes. Sometimes referred to as the FACTA Flag. If `true`, `reason_codes` must contain exactly four entries. */
     did_inquiries_adversely_affect_score?: (boolean | null) | undefined;
     base_fico_score_version: Plaid.CraUltraFicoBaseFicoScoreVersion;
     /** Accepts any additional properties */

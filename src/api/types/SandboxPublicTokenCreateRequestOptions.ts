@@ -13,4 +13,10 @@ export interface SandboxPublicTokenCreateRequestOptions {
     transactions?: (Plaid.SandboxPublicTokenCreateRequestOptionsTransactions | null) | undefined;
     statements?: (Plaid.SandboxPublicTokenCreateRequestOptionsStatements | null) | undefined;
     income_verification?: Plaid.SandboxPublicTokenCreateRequestOptionsIncomeVerification | undefined;
+    /**
+     * Additional Plaid products the Item consents to, matching [`additional_consented_products`](https://plaid.com/docs/api/link/#link-token-create-request-additional-consented-products) on `/link/token/create`. If you omit this field, the Item gets the consent a Link session with the same `initial_products` would give, so calling another product's endpoint later can return `ADDITIONAL_CONSENT_REQUIRED`, as it would for an Item created through Link.
+     *
+     * Applies only when Link would show Data Transparency Messaging for the session.
+     */
+    additional_consented_products?: Plaid.Products[] | undefined;
 }

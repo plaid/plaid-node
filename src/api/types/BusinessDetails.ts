@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification ran, every scalar is `null` and every list is empty. `incorporation_date` is the date the business was incorporated, or `null` when not available.
+ * The business the data provider matched, and the records it holds for it. When there is no business search result, for example when only industry classification or website analysis ran, every scalar is `null` and every list is empty, while `industry` and `website_analysis` still report their results. `incorporation_date` is the date the business was incorporated, or `null` when not available.
  */
 export interface BusinessDetails {
     /** The name of the business, as the data provider reported it. `null` when not available. */
@@ -29,6 +29,7 @@ export interface BusinessDetails {
     industry: Plaid.BusinessIndustry;
     /** SEC EDGAR registrations the data provider linked to the business. */
     sec_registrations: Plaid.BusinessSecRegistration[];
+    website_analysis: Plaid.BusinessDetailsWebsiteAnalysis | null;
     /** Accepts any additional properties */
     [key: string]: any;
 }

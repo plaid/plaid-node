@@ -558,6 +558,20 @@ describe("WatchlistScreeningIndividualClient", () => {
                             },
                         ],
                     },
+                    adverse_media: {
+                        risk_types: ["fraud", "money_laundering"],
+                        articles: [
+                            {
+                                url: "https://news.example.com/2026/11/13/florida-man-charged-wire-fraud",
+                                title: "Florida man charged in $4M wire fraud scheme",
+                                published_at: "2026-11-13T05:46:16Z",
+                                snippets: [
+                                    "Aleksey Potemkin, 36, was charged Thursday with wire fraud and money laundering.",
+                                ],
+                            },
+                        ],
+                        article_count: 1130,
+                    },
                 },
             ],
             next_cursor: "eyJkaXJlY3Rpb24iOiJuZXh0Iiwib2Zmc2V0IjoiMTU5NDM",

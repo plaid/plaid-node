@@ -38,7 +38,7 @@ export interface Holding {
     vested_quantity?: (number | null) | undefined;
     /** The value of the vested holdings as reported by the institution. */
     vested_value?: (number | null) | undefined;
-    /** Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. */
+    /** Per-lot acquisition data for this holding. An empty array indicates that lot-level data is unavailable for this response. This field is omitted when using plaid-python earlier than 13.0.0. */
     tax_lots: Plaid.HoldingTaxLot[];
     /** Accepts any additional properties */
     [key: string]: any;

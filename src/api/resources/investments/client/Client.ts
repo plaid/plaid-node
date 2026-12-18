@@ -140,9 +140,15 @@ export class InvestmentsClient {
      *
      * Due to the potentially large number of investment transactions associated with an Item, results are paginated. Manipulate the count and offset parameters in conjunction with the `total_investment_transactions` response body field to fetch all available investment transactions.
      *
-     * Note that Investments does not have a webhook to indicate when initial transaction data has loaded (unless you use the `async_update` option). Instead, if transactions data is not ready when `/investments/transactions/get` is first called, Plaid will wait for the data. For this reason, calling `/investments/transactions/get` immediately after Link may take up to one to two minutes to return.
+     * What `/investments/transactions/get` returns right after Investments is added depends on how it was added:
      *
-     * Data returned by the asynchronous investments extraction flow (when `async_update` is set to true) may not be immediately available to `/investments/transactions/get`. To be alerted when the data is ready to be fetched, listen for the `HISTORICAL_UPDATE` webhook. If no investments history is ready when `/investments/transactions/get` is called, it will return a `PRODUCT_NOT_READY` error.
+     * - If Investments was in `required_if_supported_products`, or in `products` with `investments.async_update` set to `true`, Plaid fetches the history in the background. Until the `INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE` webhook fires, the endpoint returns only a short recent history (typically up to 30 days). `investments.async_update` is always `true` for Plaid teams created on or after November 18, 2026.
+     * - If Investments was in `optional_products`, Plaid fetches the history only after Link. For Plaid teams created on or after November 18, 2026, the endpoint returns a `PRODUCT_NOT_READY` error until the `HISTORICAL_UPDATE` webhook fires. For older teams, Plaid waits for the data.
+     * - If Investments was in `products` and `investments.async_update` was `false` or omitted, Plaid fetched the full history during Link, so it's available right away.
+     * - If Investments was added after Link and `options.async_update` is false, Plaid waits for the data, so the first call may take one to two minutes to return.
+     * - If Investments was added after Link and `options.async_update` is true, the endpoint returns a `PRODUCT_NOT_READY` error until the `HISTORICAL_UPDATE` webhook fires. `options.async_update` is always true for Plaid teams created on or after November 18, 2026.
+     *
+     * For details, see [Investments transactions initialization behavior](https://plaid.com/docs/investments/#investments-transactions-initialization-behavior).
      *
      * @param {Plaid.InvestmentsTransactionsGetRequest} request
      * @param {InvestmentsClient.RequestOptions} requestOptions - Request-specific configuration.

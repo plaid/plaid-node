@@ -9,10 +9,28 @@ export interface CheckReportRepairableItem {
     error_type: Plaid.PlaidErrorType;
     /** The particular error code. Safe for programmatic use. */
     error_code: string;
+    /**
+     * The specific reason for the error code. Currently, reasons are only supported for OAuth-based item errors and expired Sandbox Items; the field is omitted otherwise. Safe for programmatic use.
+     *
+     * Possible values:
+     *
+     * `OAUTH_INVALID_TOKEN`: The user's OAuth connection to this institution has been invalidated.
+     *
+     * `OAUTH_CONSENT_EXPIRED`: The user's access consent for this OAuth connection to this institution has expired.
+     *
+     * `OAUTH_USER_REVOKED`: The user's OAuth connection to this institution is invalid because the user revoked their connection.
+     *
+     * `SANDBOX_ITEM_EXPIRED`: The Sandbox Item reached the end of its 30-day lifetime. Sandbox only.
+     */
+    error_code_reason?: (string | null) | undefined;
     /** A developer-friendly representation of the error code. This may change over time and is not safe for programmatic use. */
     error_message: string;
     /** A user-friendly representation of the error code. `null` if the error is not related to user action. */
     display_message: string | null;
+    /** The URL of a Plaid documentation page with more information about the error */
+    documentation_url?: string | undefined;
+    /** Suggested steps for resolving the error */
+    suggested_action?: (string | null) | undefined;
     item_id: Plaid.ItemId;
     /** Accepts any additional properties */
     [key: string]: any;

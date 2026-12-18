@@ -8,7 +8,7 @@ import type * as Plaid from "../index.js";
 export interface StandaloneInvestmentTransactionType {
     buy: Plaid.StandaloneInvestmentTransactionBuyType;
     sell: Plaid.StandaloneInvestmentTransactionSellType;
-    /** A cancellation of a pending transaction */
+    /** Not returned. Plaid removes cancellation records before returning investment transactions. */
     cancel: string;
     cash: Plaid.StandaloneInvestmentTransactionCashType;
     fee: Plaid.StandaloneInvestmentTransactionFeeType;

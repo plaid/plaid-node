@@ -7,7 +7,7 @@ import type * as Plaid from "../index.js";
  */
 export interface AuthVerifyResponse {
     request_id: Plaid.RequestId;
-    /** The `item_id` value of the Item created for verification. If numbers data provided is invalid, an Item may not be created. */
+    /** The `item_id` value of the Item created for verification. An Item is created for every successful request, including when `verification_status` is `database_insights_fail`. */
     item_id?: (string | null) | undefined;
     /**
      * Indicates the Item's database verification status. Possible values are:

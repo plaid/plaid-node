@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * Data from a government watchlist that has been attached to the screening.
+ * Data from a government watchlist or adverse media coverage that has been attached to the screening.
  */
 export interface EntityWatchlistScreeningHit {
     id: Plaid.EntityWatchlistScreeningHitId;
@@ -24,6 +24,7 @@ export interface EntityWatchlistScreeningHit {
     sub_programs: string[];
     analysis?: Plaid.EntityScreeningHitAnalysis | undefined;
     data?: Plaid.EntityScreeningHitData | undefined;
+    adverse_media?: (Plaid.ScreeningHitAdverseMedia | null) | undefined;
     /** Accepts any additional properties */
     [key: string]: any;
 }

@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * How the submitted TIN matched IRS records.
+ * How the submitted business name and Taxpayer Identification Number (TIN) matched IRS records.
  */
 export interface BusinessTinMatch {
     summary: Plaid.MatchSummaryCode;

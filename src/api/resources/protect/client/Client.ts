@@ -494,6 +494,15 @@ export class ProtectClient {
     /**
      * Upload a CSV file of cash advance decision or repayment feedback. Each row is equivalent to one call to `/protect/cash_advance/decision/create` or `/protect/cash_advance/repayment/create`. Send the request as `multipart/form-data` with `client_id` and `secret` in the `PLAID-CLIENT-ID` and `PLAID-SECRET` headers. The file is accepted for asynchronous processing; the response contains a `request_id` and an `upload_id` that identifies the upload.
      *
+     * The file must pass all of the following validations:
+     *
+     * - The header row has exactly the columns for the file's `feedback_type`.
+     * - Every row has the same number of columns as the header row.
+     * - At least half of the rows pass validation.
+     * - At least one user in the first 50 valid rows has a linked Item.
+     *
+     * A file that fails any of these validations is rejected with an `INVALID_REQUEST` error. In an accepted file, any rows that fail validation are skipped. For the CSV columns, see [Report advance outcomes](https://plaid.com/docs/protect/cash-advance-index/#report-advance-outcomes).
+     *
      * @param {Plaid.ProtectCashAdvanceFeedbackUploadRequest} request
      * @param {ProtectClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -613,7 +622,9 @@ export class ProtectClient {
     /**
      * Compute a Protect Trust Index score for a user. The model selected determines what is scored and what additional fields the response contains. For example, `ti-link-session-3-<client>` scores a completed Link session for fraud risk; `cash-advance-ongoing-<client>-1.0` scores repayment risk for a cash advance, additionally populating per-amount-bucket subscores. Cash-advance models require that the user have a Plaid Item with Transactions enabled, or an Assets Report, before scoring.
      *
-     * The endpoint returns HTTP 400 with `error_type` = `INVALID_REQUEST` and `error_code` = `FAILED_PRECONDITION` when a required precondition is not met: for link-session models, when the Link session has not completed; for cash-advance models, when the user has not successfully linked any Item. For device-session models, the endpoint may return retryable `error_code` = `SESSION_NOT_READY` until the Protect SDK has delivered device data for the session.
+     * For Trust Index Link session models, wait for the `PROTECT_USER_EVENT` webhook with `event_type` set to `PROTECT_RUN_FINISH`, then pass its `link_session_id` as `model_inputs.link.link_session_id`.
+     *
+     * If the request returns [`SESSION_NOT_READY`](https://plaid.com/docs/errors/invalid-request/#session_not_ready), even after `PROTECT_RUN_FINISH`, retry with exponential backoff until you get a result or need to make your decision. If it returns [`SESSION_INELIGIBLE`](https://plaid.com/docs/errors/invalid-request/#session_ineligible), the session can't be scored, so don't retry.
      *
      * @param {Plaid.ProtectComputeRequest} request
      * @param {ProtectClient.RequestOptions} requestOptions - Request-specific configuration.

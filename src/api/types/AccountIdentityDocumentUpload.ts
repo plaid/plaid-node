@@ -9,5 +9,5 @@ export interface AccountIdentityDocumentUpload extends Plaid.AccountBase {
     /** Data returned by the financial institution about the account owner or owners. Only returned by Identity or Assets endpoints. For business accounts, the name reported may be either the name of the individual or the name of the business, depending on the institution. To determine whether the linked account is a business account, use the `holder_category` field on the account object. Multiple owners on a single account will be represented in the same `owner` object, not in multiple owner objects within the array. In API versions 2018-05-22 and earlier, the `owners` object is not returned, and instead identity information is returned in the top level `identity` object. For more details, see [Plaid API versioning](https://plaid.com/docs/api/versioning/#version-2019-05-29) */
     owners: Plaid.Owner[];
     /** Data about the documents that were uploaded as proof of account ownership. */
-    documents?: (Plaid.IdentityDocumentUpload[] | null) | undefined;
+    documents: Plaid.IdentityDocumentUpload[] | null;
 }

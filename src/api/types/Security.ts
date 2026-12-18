@@ -18,7 +18,7 @@ export interface Security {
     institution_security_id: string | null;
     /** If `institution_security_id` is present, this field indicates the Plaid `institution_id` of the institution to whom the identifier belongs. */
     institution_id: string | null;
-    /** In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. */
+    /** In certain cases, Plaid will provide the ID of another security whose performance resembles this security, typically when the original security has low volume, or when a private security can be modeled with a publicly traded security. The proxy is an automated prediction and is not guaranteed to match this security. */
     proxy_security_id: string | null;
     /** A descriptive name for the security, suitable for display. */
     name: string | null;

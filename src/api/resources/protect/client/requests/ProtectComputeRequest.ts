@@ -10,7 +10,7 @@ import type * as Plaid from "../../../../index.js";
  *     }
  */
 export interface ProtectComputeRequest {
-    /** The name of the Trust Index model to use for scoring. Examples: `ti-link-session-3` or `ti-link-session-3.0` (link-session fraud), `ti-identity-2.0` (identity fraud), and `cash-advance-ongoing-<client>-1.0` (cash advances). Cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within `model_inputs`; for example, `ti-link-session-2` requires the `link` field. Cash-advance models do not use `model_inputs`. */
+    /** The name of the Trust Index model to use for scoring. Examples: `ti-link-session-3` or `ti-link-session-3.0` (link-session fraud), `ti-identity-2.0-<client>` (identity fraud), and `cash-advance-ongoing-<client>-1.0` (cash advances). Identity and cash-advance models are client-scoped; use the model name issued for your client. The model specified may require certain fields within `model_inputs`; for example, `ti-link-session-2` requires the `link` field. Cash-advance models do not use `model_inputs`. */
     model: string;
     user: Plaid.ProtectUser;
     model_inputs?: Plaid.ProtectModelInputs | null;

@@ -7,7 +7,7 @@
  *
  * `sell`: Selling an investment
  *
- * `cancel`: A cancellation of a pending transaction
+ * `cancel`: Not returned. Plaid removes cancellation records before returning investment transactions.
  *
  * `cash`: Activity that modifies a cash position
  *

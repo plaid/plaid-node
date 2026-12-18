@@ -1154,4 +1154,331 @@ describe("WalletClient", () => {
             });
         }).rejects.toThrow(Plaid.InternalServerError);
     });
+
+    test("createPayeeVerification (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            idempotency_key: "idempotency_key",
+            wallet_id: "wallet_id",
+            counterparty: { name: "name", numbers: {} },
+        };
+        const rawResponseBody = {
+            payee_verification_id: "payee-verification-id-production-8c3e2a7e-5f1b-4d52-9a64-1b2f0e7c4d19",
+            wallet_id: "wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88",
+            verification_scheme: "COP",
+            status: "PARTIAL_MATCH",
+            result_code: "NAME_PARTIAL_MATCH",
+            matched_name: "Alexander Smith",
+            matched_holder_category: null,
+            created_at: "2026-10-14T09:59:59Z",
+            request_id: "4zlKapIkTm8p5KM",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/create")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.wallet.createPayeeVerification({
+            idempotency_key: "idempotency_key",
+            wallet_id: "wallet_id",
+            counterparty: {
+                name: "name",
+                numbers: {},
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("createPayeeVerification (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { idempotency_key: "x", wallet_id: "x", counterparty: { name: "x", numbers: {} } };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/create")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.createPayeeVerification({
+                idempotency_key: "x",
+                wallet_id: "x",
+                counterparty: {
+                    name: "x",
+                    numbers: {},
+                },
+            });
+        }).rejects.toThrow(Plaid.BadRequestError);
+    });
+
+    test("createPayeeVerification (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { idempotency_key: "x", wallet_id: "x", counterparty: { name: "x", numbers: {} } };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/create")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.createPayeeVerification({
+                idempotency_key: "x",
+                wallet_id: "x",
+                counterparty: {
+                    name: "x",
+                    numbers: {},
+                },
+            });
+        }).rejects.toThrow(Plaid.UnauthorizedError);
+    });
+
+    test("createPayeeVerification (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { idempotency_key: "x", wallet_id: "x", counterparty: { name: "x", numbers: {} } };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/create")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.createPayeeVerification({
+                idempotency_key: "x",
+                wallet_id: "x",
+                counterparty: {
+                    name: "x",
+                    numbers: {},
+                },
+            });
+        }).rejects.toThrow(Plaid.TooManyRequestsError);
+    });
+
+    test("createPayeeVerification (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { idempotency_key: "x", wallet_id: "x", counterparty: { name: "x", numbers: {} } };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/create")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.createPayeeVerification({
+                idempotency_key: "x",
+                wallet_id: "x",
+                counterparty: {
+                    name: "x",
+                    numbers: {},
+                },
+            });
+        }).rejects.toThrow(Plaid.InternalServerError);
+    });
+
+    test("getPayeeVerification (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { payee_verification_id: "payee_verification_id" };
+        const rawResponseBody = {
+            payee_verification_id: "payee-verification-id-production-8c3e2a7e-5f1b-4d52-9a64-1b2f0e7c4d19",
+            wallet_id: "wallet-id-production-53e58b32-fc1c-46fe-bbd6-e584b27a88",
+            verification_scheme: "COP",
+            status: "PARTIAL_MATCH",
+            result_code: "NAME_PARTIAL_MATCH",
+            matched_name: "Alexander Smith",
+            matched_holder_category: null,
+            created_at: "2026-10-14T09:59:59Z",
+            request_id: "9rQmVxTz2LbN7Wc",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.wallet.getPayeeVerification({
+            payee_verification_id: "payee_verification_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getPayeeVerification (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { payee_verification_id: "x" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.getPayeeVerification({
+                payee_verification_id: "x",
+            });
+        }).rejects.toThrow(Plaid.BadRequestError);
+    });
+
+    test("getPayeeVerification (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { payee_verification_id: "x" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.getPayeeVerification({
+                payee_verification_id: "x",
+            });
+        }).rejects.toThrow(Plaid.UnauthorizedError);
+    });
+
+    test("getPayeeVerification (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { payee_verification_id: "x" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.getPayeeVerification({
+                payee_verification_id: "x",
+            });
+        }).rejects.toThrow(Plaid.TooManyRequestsError);
+    });
+
+    test("getPayeeVerification (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new PlaidClient({
+            maxRetries: 0,
+            secret: "test",
+            clientId: "test",
+            version: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { payee_verification_id: "x" };
+        const rawResponseBody = null;
+
+        server
+            .mockEndpoint()
+            .post("/wallet/payee/verification/get")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.wallet.getPayeeVerification({
+                payee_verification_id: "x",
+            });
+        }).rejects.toThrow(Plaid.InternalServerError);
+    });
 });

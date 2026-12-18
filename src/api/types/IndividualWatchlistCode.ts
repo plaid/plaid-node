@@ -79,5 +79,6 @@ export const IndividualWatchlistCode = {
     TrFor: "TR_FOR",
     TrWmd: "TR_WMD",
     TrCmb: "TR_CMB",
+    AdverseMedia: "ADVERSE_MEDIA",
 } as const;
 export type IndividualWatchlistCode = (typeof IndividualWatchlistCode)[keyof typeof IndividualWatchlistCode];

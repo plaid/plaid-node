@@ -52,5 +52,6 @@ export const EntityWatchlistCode = {
     UsTel: "US_TEL",
     AuCon: "AU_CON",
     UkHmc: "UK_HMC",
+    AdverseMedia: "ADVERSE_MEDIA",
 } as const;
 export type EntityWatchlistCode = (typeof EntityWatchlistCode)[keyof typeof EntityWatchlistCode];

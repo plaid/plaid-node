@@ -5,6 +5,7 @@ import type * as Plaid from "../../../../index.js";
 /**
  * @example
  *     {
+ *         template_id: "busvtmp_4FrXJvfQU3zGUR",
  *         client_user_id: "your-db-id-3b24110",
  *         business: {
  *             name: "Acme Corporation",
@@ -17,7 +18,14 @@ import type * as Plaid from "../../../../index.js";
  *     }
  */
 export interface BusinessVerificationCreateRequest {
+    /** Logical ID of the Business Verification template to apply. The server selects its active published version in this environment. Do not supply a template version. */
+    template_id: string;
     client_user_id: Plaid.ClientUserId;
     business: Plaid.BusinessVerificationCreateRequestBusiness;
-    options?: Plaid.BusinessVerificationCreateRequestOptions | null;
+    /**
+     * An optional flag specifying how to handle attempts to create a Business Verification when one already exists for this client, `client_user_id`, and logical `template_id`, regardless of template version. Applies only to `/business_verification/create`.
+     * If true, return the existing Business Verification with HTTP 200, including its current results and originally applied template version. Schema-valid input differences are ignored; inputs are not updated and checks are not rerun. If the existing verification was started through a hosted Business Verification flow and hasn't been submitted yet, the request returns HTTP 400 even when `is_idempotent` is `true`.
+     * If omitted, null, or false, reject a duplicate create with HTTP 400. Setting this flag to false does not start a new verification attempt.
+     */
+    is_idempotent?: boolean | null;
 }

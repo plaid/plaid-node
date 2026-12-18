@@ -323,7 +323,6 @@ describe("IdentityClient", () => {
                     paired_account_id: "paired_account_id",
                     owners: [
                         {
-                            document_id: "9f838fef-b0a5-4ef4-bf73-8e5248d43ad7",
                             names: ["JANE DOE"],
                             phone_numbers: [{ data: "data", primary: true, type: "home" }],
                             emails: [{ data: "data", primary: true, type: "primary" }],
@@ -339,6 +338,7 @@ describe("IdentityClient", () => {
                                     primary: true,
                                 },
                             ],
+                            document_id: "9f838fef-b0a5-4ef4-bf73-8e5248d43ad7",
                         },
                     ],
                     documents: [

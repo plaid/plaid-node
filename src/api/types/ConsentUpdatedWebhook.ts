@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * Fired when the user changes the consent duration at their institution, and the change updates the Item's `consent_expiration_time`. The payload carries the new `consent_expiration_time` value. The `consent_expiration_time` can still be sourced from `/item/get`. `PENDING_DISCONNECT` will still be fired 7 days before the Item is scheduled to disconnect. This webhook is in beta. Currently, it is fired only for Chase items.
+ * Fired when the user changes the consent duration at their institution, and the change updates the Item's `consent_expiration_time`. The payload carries the new `consent_expiration_time` value. The `consent_expiration_time` can still be sourced from `/item/get`. `PENDING_DISCONNECT` will still be fired 7 days before the Item is scheduled to disconnect. Currently, it is fired only for Chase items.
  */
 export interface ConsentUpdatedWebhook {
     /** `ITEM` */

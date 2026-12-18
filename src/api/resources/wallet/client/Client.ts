@@ -719,4 +719,247 @@ export class WalletClient {
             },
         });
     }
+
+    /**
+     * Check whether the name you have for a payee matches the account holder name at the payee's bank, before you send a payout. Provide the payee's name and either UK account details (account number and sort code) or an IBAN. Plaid runs the check that applies to the account: Confirmation of Payee for UK accounts and Verification of Payee for IBANs.
+     *
+     * The check does not create a payout or move any funds. To use the result for a later payout, pass the returned `payee_verification_id` to `/wallet/transaction/execute`.
+     *
+     * @param {Plaid.WalletPayeeVerificationCreateRequest} request
+     * @param {WalletClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Plaid.BadRequestError}
+     * @throws {@link Plaid.UnauthorizedError}
+     * @throws {@link Plaid.TooManyRequestsError}
+     * @throws {@link Plaid.InternalServerError}
+     * @throws {@link Plaid.ClientRequestError}
+     * @throws {@link Plaid.ServerError}
+     * @throws {@link errors.PlaidError}
+     * @throws {@link errors.PlaidTimeoutError}
+     *
+     * @example
+     *     await client.wallet.createPayeeVerification({
+     *         idempotency_key: "idempotency_key",
+     *         wallet_id: "wallet_id",
+     *         counterparty: {
+     *             name: "name",
+     *             numbers: {}
+     *         }
+     *     })
+     */
+    public createPayeeVerification(
+        request: Plaid.WalletPayeeVerificationCreateRequest,
+        requestOptions?: WalletClient.RequestOptions,
+    ): core.HttpResponsePromise<Plaid.WalletPayeeVerificationCreateResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__createPayeeVerification(request, requestOptions));
+    }
+
+    private async __createPayeeVerification(
+        request: Plaid.WalletPayeeVerificationCreateRequest,
+        requestOptions?: WalletClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Plaid.WalletPayeeVerificationCreateResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "PLAID-CLIENT-ID":
+                    requestOptions?.clientId ??
+                    this._options?.clientId ??
+                    (typeof process !== "undefined" ? process.env?.PLAID_CLIENT_ID : undefined),
+                "Plaid-Version":
+                    requestOptions?.version ??
+                    this._options?.version ??
+                    (typeof process !== "undefined" ? process.env?.PLAID_VERSION : undefined) ??
+                    "2020-09-14",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PlaidEnvironment.Production,
+                "wallet/payee/verification/create",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs:
+                requestOptions?.timeoutInSeconds != null
+                    ? requestOptions.timeoutInSeconds * 1000
+                    : this._options?.timeoutInSeconds != null
+                      ? this._options?.timeoutInSeconds * 1000
+                      : undefined,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Plaid.WalletPayeeVerificationCreateResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Plaid.BadRequestError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Plaid.UnauthorizedError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Plaid.TooManyRequestsError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Plaid.InternalServerError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PlaidError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/wallet/payee/verification/create",
+        );
+    }
+
+    /**
+     * Fetch a payee verification that was created with `/wallet/payee/verification/create`. This returns the stored check and does not run a new one.
+     *
+     * @param {Plaid.WalletPayeeVerificationGetRequest} request
+     * @param {WalletClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Plaid.BadRequestError}
+     * @throws {@link Plaid.UnauthorizedError}
+     * @throws {@link Plaid.TooManyRequestsError}
+     * @throws {@link Plaid.InternalServerError}
+     * @throws {@link Plaid.ClientRequestError}
+     * @throws {@link Plaid.ServerError}
+     * @throws {@link errors.PlaidError}
+     * @throws {@link errors.PlaidTimeoutError}
+     *
+     * @example
+     *     await client.wallet.getPayeeVerification({
+     *         payee_verification_id: "payee_verification_id"
+     *     })
+     */
+    public getPayeeVerification(
+        request: Plaid.WalletPayeeVerificationGetRequest,
+        requestOptions?: WalletClient.RequestOptions,
+    ): core.HttpResponsePromise<Plaid.WalletPayeeVerificationGetResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getPayeeVerification(request, requestOptions));
+    }
+
+    private async __getPayeeVerification(
+        request: Plaid.WalletPayeeVerificationGetRequest,
+        requestOptions?: WalletClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Plaid.WalletPayeeVerificationGetResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "PLAID-CLIENT-ID":
+                    requestOptions?.clientId ??
+                    this._options?.clientId ??
+                    (typeof process !== "undefined" ? process.env?.PLAID_CLIENT_ID : undefined),
+                "Plaid-Version":
+                    requestOptions?.version ??
+                    this._options?.version ??
+                    (typeof process !== "undefined" ? process.env?.PLAID_VERSION : undefined) ??
+                    "2020-09-14",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PlaidEnvironment.Production,
+                "wallet/payee/verification/get",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs:
+                requestOptions?.timeoutInSeconds != null
+                    ? requestOptions.timeoutInSeconds * 1000
+                    : this._options?.timeoutInSeconds != null
+                      ? this._options?.timeoutInSeconds * 1000
+                      : undefined,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Plaid.WalletPayeeVerificationGetResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Plaid.BadRequestError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Plaid.UnauthorizedError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Plaid.TooManyRequestsError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Plaid.InternalServerError(
+                        _response.error.body as Plaid.PlaidError | null,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PlaidError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/wallet/payee/verification/get",
+        );
+    }
 }

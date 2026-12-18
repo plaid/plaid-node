@@ -8,10 +8,10 @@ import type * as Plaid from "../index.js";
  * See the [taxonomy CSV file](https://plaid.com/documents/pfc-taxonomy-all.csv) for a full list of personal finance categories. If you are migrating to personal finance categories from the legacy categories, also refer to the [migration guide](https://plaid.com/docs/transactions/pfc-migration/).
  */
 export interface PersonalFinanceCategory {
-    /** A high level category that communicates the broad category of the transaction. */
-    primary: string;
-    /** A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. */
-    detailed: string;
+    /** A high level category that communicates the broad category of the transaction. Can be `null` when no category is available. */
+    primary: string | null;
+    /** A granular category conveying the transaction's intent. This field can also be used as a unique identifier for the category. Can be `null` when no category is available. */
+    detailed: string | null;
     /**
      * A description of how confident we are that the provided categories accurately describe the transaction intent.
      *

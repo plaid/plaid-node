@@ -8,7 +8,7 @@
  *     }
  */
 export interface BetaIssuesV1SubscribeRequest {
-    /** The KI- or INC-prefixed identifier of the issue to subscribe to. */
+    /** The KI-prefixed identifier of the known issue to subscribe to. Subscriptions to incidents are not currently supported. */
     issue_id: string;
     /** The URL that will receive issue resolution webhooks. */
     webhook: string;

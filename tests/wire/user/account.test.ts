@@ -14,7 +14,7 @@ describe("AccountClient", () => {
             version: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { public_token: "public_token" };
+        const rawRequestBody = {};
         const rawResponseBody = {
             idv_session_status: "success",
             link_session_id: "00010203-0405-0607-0809-0a0b0c0d0e0f",
@@ -61,9 +61,7 @@ describe("AccountClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.user.account.getSession({
-            public_token: "public_token",
-        });
+        const response = await client.user.account.getSession();
         expect(response).toEqual(rawResponseBody);
     });
 
@@ -76,7 +74,7 @@ describe("AccountClient", () => {
             version: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { public_token: "public_token" };
+        const rawRequestBody = {};
         const rawResponseBody = null;
 
         server
@@ -89,9 +87,7 @@ describe("AccountClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.user.account.getSession({
-                public_token: "public_token",
-            });
+            return await client.user.account.getSession();
         }).rejects.toThrow(Plaid.BadRequestError);
     });
 
@@ -104,7 +100,7 @@ describe("AccountClient", () => {
             version: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { public_token: "public_token" };
+        const rawRequestBody = {};
         const rawResponseBody = null;
 
         server
@@ -117,9 +113,7 @@ describe("AccountClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.user.account.getSession({
-                public_token: "public_token",
-            });
+            return await client.user.account.getSession();
         }).rejects.toThrow(Plaid.UnauthorizedError);
     });
 
@@ -132,7 +126,7 @@ describe("AccountClient", () => {
             version: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { public_token: "public_token" };
+        const rawRequestBody = {};
         const rawResponseBody = null;
 
         server
@@ -145,9 +139,7 @@ describe("AccountClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.user.account.getSession({
-                public_token: "public_token",
-            });
+            return await client.user.account.getSession();
         }).rejects.toThrow(Plaid.TooManyRequestsError);
     });
 
@@ -160,7 +152,7 @@ describe("AccountClient", () => {
             version: "test",
             environment: server.baseUrl,
         });
-        const rawRequestBody = { public_token: "public_token" };
+        const rawRequestBody = {};
         const rawResponseBody = null;
 
         server
@@ -173,9 +165,7 @@ describe("AccountClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.user.account.getSession({
-                public_token: "public_token",
-            });
+            return await client.user.account.getSession();
         }).rejects.toThrow(Plaid.InternalServerError);
     });
 

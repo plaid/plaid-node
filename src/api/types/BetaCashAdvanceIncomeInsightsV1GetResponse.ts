@@ -9,7 +9,7 @@ export interface BetaCashAdvanceIncomeInsightsV1GetResponse {
     request_id: Plaid.RequestId;
     /** The next payment date of the highest-ranked income stream, in ISO 8601 format (YYYY-MM-DD). `null` if the user has no income streams. */
     next_payment_date: string | null;
-    /** The historical net monthly income of the highest-ranked income stream. `null` if the user has no income streams. */
+    /** The estimated net income of the highest-ranked income stream, normalized to a monthly amount and based on historical transactions. This is not the predicted amount of the single payment on `next_payment_date`. `null` if the user has no income streams. */
     next_payment_amount: number | null;
     /** The ISO-4217 currency code of `next_payment_amount`. Always `USD` when `next_payment_amount` is set, and `null` otherwise. */
     iso_currency_code: string | null;

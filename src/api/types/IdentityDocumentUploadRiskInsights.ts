@@ -8,7 +8,7 @@ import type * as Plaid from "../index.js";
 export interface IdentityDocumentUploadRiskInsights {
     risk_summary?: Plaid.IdentityDocumentUploadRiskSummary | undefined;
     /** An array of risk signals. */
-    risk_signals?: Plaid.IdentityDocumentUploadRiskSignal[] | undefined;
+    risk_signals: Plaid.IdentityDocumentUploadRiskSignal[] | null;
     /** Accepts any additional properties */
     [key: string]: any;
 }

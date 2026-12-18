@@ -28,7 +28,7 @@ export interface BetaIssuesV1Issue {
     user_guidance: string | null;
     /** The estimated resolution time, or null when no estimate is available. */
     estimated_resolution_time: string | null;
-    /** The time the issue began, or null when it is unknown. Only populated for incidents. */
+    /** The time the issue began, or null when it is unknown. */
     start_time: string | null;
     /** The time the issue ended, or null while it remains active. */
     end_time: string | null;
