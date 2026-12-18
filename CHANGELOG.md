@@ -1,5 +1,313 @@
 See full changelog for the OpenAPI schema (OAS) [here](https://github.com/plaid/plaid-openapi/blob/master/CHANGELOG.md).
 
+# 53.0.0
+- Update both clients to [OpenAPI 2020-09-14_1.851.3](https://github.com/plaid/plaid-openapi/blob/549cec41d1c6709afeb3491abc666144387eef8c/CHANGELOG.md).
+
+## OpenAPI Schema Changes
+### 2020-09-14_1.851.3
+
+- Document Servicing V3. `/cra/servicing/subscription/create`, `/cra/servicing/subscription/update`, `/cra/servicing/subscription/get` and `/cra/servicing/subscription/list` now show `PLAID_NETWORK` scope and the `cra_cashflow_insights`, `cra_lend_score`, `cra_lend_score_complete`, `cra_income_complete` and `cra_network_insights` products. `/cra/report/get` now shows the `SERVICING` `decision_stage` and the `ACCOUNT_REVIEW_CREDIT`, `ACCOUNT_REVIEW_NON_CREDIT` and `SECONDARY_INVESTOR` permissible purposes. The `CRA_REPORT_UPDATED` webhook and `/sandbox/cra/servicing/simulate` now point to `/cra/report/get` with `SERVICING` for retrieving a subscription's report.
+
+
+### 2020-09-14_1.851.2
+
+- Add `cra_prism` and `cra_ultrafico` to the `Products` enum and document them in Link, Item consent, and Plaid Check report requests, responses, and webhooks.
+
+### 2020-09-14_1.851.1
+
+- Internal changes only.
+
+### 2020-09-14_1.851.0
+
+- [Breaking] `risk_check.score` in `/business_verification/create` and `/business_verification/get` is now nullable. When neither the business search nor website analysis returns risk evidence, `risk_check` returns `status: success` with `score: null` instead of `status: failed` with a score of `0`, which read as the highest risk. Missing risk evidence isn't treated as a failure; the verification's own `status` still reflects a business that was not found. Clients that read `risk_check.score` as an integer need to handle `null`.
+- Add `waiting_for_prerequisite`, `not_applicable`, `manually_approved` and `manually_rejected` to the `status` of `business_verification` and `risk_check`, and `waiting_for_prerequisite`, `manually_approved` and `manually_rejected` to the `status` of `watchlist_screening`, in `/business_verification/create` and `/business_verification/get`. `waiting_for_prerequisite` reports a step that is waiting for an earlier step to finish, and `active` a step that is running. `not_applicable` reports the business verification and risk checks for a sole proprietor. `manually_approved` and `manually_rejected` are reserved for reviewer overrides of a step's result. Clients that validate these enums need to accept the new values.
+- [Breaking] Remove `business_verification.business_details.website_analysis.status` from `/business_verification/create` and `/business_verification/get`. Website analysis no longer decides whether a verification passes, so it has no status of its own: its results appear with `business_verification`, and its fields are empty or `no_data` when no result is available.
+- Document that `business_verification` and `risk_check` in `/business_verification/create` and `/business_verification/get` are returned from creation. Until a check finishes, its `status` is `waiting_for_prerequisite` or `active`, its score is `null`, and its results are `no_data` or empty; for a sole proprietor, both checks are `not_applicable` with the same empty results.
+- Document which score `risk_check.score` in `/business_verification/create` and `/business_verification/get` reports: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score.
+
+### 2020-09-14_1.850.1
+
+- The `CONSENT_UPDATED` webhook is now generally available for Chase Items.
+
+### 2020-09-14_1.850.0
+
+- `/cra/report/get` adds `transaction_count` to each `cra_income_insights` income stream. `transaction_count` is the number of transactions that make up the stream. Unlike `transactions`, it is populated for every `scope`.
+
+### 2020-09-14_1.849.1
+
+- Require `idempotency_key` on `/wallet/payee/verification/create` so a retried request returns the original check instead of creating a second one. The endpoint is hidden from public documentation until it is generally available.
+
+### 2020-09-14_1.849.0
+
+- Add Form 1099-NEC to the form and document types in the Payroll Income response.
+
+### 2020-09-14_1.848.0
+
+- Internal changes only.
+
+### 2020-09-14_1.847.2
+
+- Deprecate the legacy Protect event that signals Link completion. See the [Protect user event webhook reference](https://plaid.com/docs/api/products/protect/#protect_user_event) for the `PROTECT_RUN_FINISH` event and example payload.
+- Document when to call `/protect/compute` for Trust Index Link session models and how to retry `SESSION_NOT_READY`.
+
+### 2020-09-14_1.847.1
+
+- Allow `/cra/check_report/create` to be called with an OAuth2 access token carrying the `cra:refresh` scope, including a delegated token. With a delegated token, the report's webhooks go to the `webhook` URL the partner passes. Existing `client_id` and `secret` authentication is unchanged.
+
+### 2020-09-14_1.847.0
+
+- [Breaking for Go] In the Go client library, `public_token` on `/user_account/session/get` becomes optional: `NewUserAccountSessionGetRequest` no longer takes it and now takes no arguments, and `UserAccountSessionGetRequest.PublicToken` becomes `*string`. Existing callers must drop the argument and set the token with `SetPublicToken`.
+
+### 2020-09-14_1.846.0
+
+- Add `cra_home_lending_insights` for Home Lending Insights in CRA reports. Existing SDK integrations remain compatible.
+
+### 2020-09-14_1.845.2
+
+- Clarify that the `PARTIAL_INSTANT_WITH_OBSERVATION_WINDOW` guarantee outcome conditionally guarantees the remaining amount, not an additional amount, after the observation window.
+
+### 2020-09-14_1.845.1
+
+- (pre-release) Remove `proliferation_financing` from `AdverseMediaRiskType`.
+
+### 2020-09-14_1.845.0
+
+- Add the nullable `watchlist_screening` check to `/business_verification/create` and `/business_verification/get` responses, including its status and entity watchlist screening ID.
+
+### 2020-09-14_1.844.0
+
+- [Breaking] The `status` field of `/watchlist_screening/individual/update` and `/watchlist_screening/entity/update` requests is now the new `UpdateWatchlistScreeningStatus` enum (`rejected`, `pending_review`, `cleared`) instead of `WatchlistScreeningStatus`. The accepted values haven't changed, but typed client libraries need to use the new enum when setting `status`.
+- (pre-release) Add adverse media to Monitor. `/watchlist_screening/individual/hit/list` and `/watchlist_screening/entity/hit/list` can return hits with the new `list_code` `ADVERSE_MEDIA`, whose new `adverse_media` object holds the hit's `risk_types`, up to 200 of the newest news `articles` behind it, and the hit's total `article_count`. A program that screens for adverse media includes `ADVERSE_MEDIA` in `lists_enabled`. `WatchlistScreeningStatus` gains `processing`: a new screening in a program that screens for adverse media is `processing` until its first adverse media check finishes, then moves to `cleared` or `pending_review` and fires `STATUS_UPDATED`. A screening can't be reviewed or have its `status` set while it is `processing`, and `processing` can't be set with an update request. If the check fails, the screening stays `processing` and the nightly rescan retries it. Rescans and search-term updates don't return a screening to `processing`. An adverse media check returns at most 100 hits for a screening. These are hidden from public documentation until adverse media is generally available.
+
+### 2020-09-14_1.843.1
+
+- Correct the description of the `PARTIAL_INSTANT_WITH_OBSERVATION_WINDOW` guarantee outcome: a partial amount is guaranteed instantly, and an additional amount is conditionally guaranteed subject to an observation window.
+
+### 2020-09-14_1.843.0
+
+- [Breaking] The `/cra/report/create` and `/cra/report/get` request schemas and the `/cra/report/get` response now mark `consumer_report_permissible_purpose` as optional. Callers using `PLAID_NETWORK` or `CLIENT_USER` must still send the field, and reports returned for either scope still include it. Clients upgrading to a regenerated SDK may need to update code that reads or sets this field.
+
+### 2020-09-14_1.842.2
+
+- Internal changes only.
+
+### 2020-09-14_1.842.1
+
+- Internal changes only.
+
+### 2020-09-14_1.842.0
+
+- Internal changes only.
+
+### 2020-09-14_1.841.0
+
+- [Breaking] `/cra/servicing/subscription/create`, `/cra/servicing/subscription/update`, `/cra/servicing/subscription/get` and `/cra/servicing/subscription/list` now describe `products` with `CraReportProduct`, the same product configuration `/cra/report/create` accepts. `CraSubscriptionProductConfig`, `CraBaseReportProductConfig`, `CraIncomeInsightsProductConfig` and `CraQualifyProductConfig` are removed. Request JSON for Base Report and Qualify is unchanged. Income Insights `options` take `income_insights_filter`; the Income Insights version is selected by `version`.
+
+### 2020-09-14_1.840.0
+
+- Add `days_requested` to `/cra/servicing/subscription/create` and `/cra/servicing/subscription/update`, and return it on `/cra/servicing/subscription/get` and `/cra/servicing/subscription/list`. It defaults to 180, with a maximum of 731, and is only supported for subscriptions with a `cadence`. Existing subscriptions return 180. Add `days_requested` to `reset_fields` on `/cra/servicing/subscription/update`.
+
+### 2020-09-14_1.839.1
+
+- Add `upward` to the `processor` enum on `/processor/token/create`, for creating processor tokens for the Upward integration.
+
+### 2020-09-14_1.839.0
+
+- **Breaking:** Move the Business Verification digital presence check into `business_verification.business_details.website_analysis`, and remove the top-level `digital_presence_check` field from `/business_verification/create` and `/business_verification/get`. `website_analysis` now includes the check's `status`, `score`, and the `address`, `phone_number`, `email_address`, and `website` match summaries. It also includes the fields that were under `digital_presence_check.website_analysis` (`is_parked`, `email_is_deliverable`, `website_build_status`, `whois_record`, and `ssl`), next to `social_profiles` and `reviews`. The `BusinessDigitalPresenceCheck` and `BusinessWebsiteAnalysis` schemas are removed, and `BusinessVerificationStatus__WebPresenceCheck` is renamed to `BusinessVerificationStatus__WebsiteAnalysis`.
+- **Breaking:** Remove `business_verification.website` from `/business_verification/create` and `/business_verification/get`. The business search never returned a website match, so it was always `no_data` or `no_input`; use `business_details.website_analysis.website` for the website match and `business_details.websites` for the provider's website.
+- Return `business_verification` for a completed verification with website analysis even when the business search found no match, as for industry classification. Its `business_details` has `null` scalars and empty lists, and `website_analysis` reports the website analysis results.
+- Add `listed_phone_number`, `listed_address`, and `listed_website` to each review in `business_details.website_analysis.reviews`: the contact details on the review listing. `listed_phone_number` is a `BusinessReviewPhoneNumber` object whose `number` is in E.164 format, or `null` when the listing has no valid phone number. `listed_address` is a `BusinessReviewAddress` object whose `full` is the address as written on the listing, or `null` when the listing has no address. `listed_website` is as written on the listing.
+- Update the `TIN_VERIFICATION_UNAVAILABLE` warning description: a business verification no longer fails when TIN verification is still unavailable after 24 hours. `business_verification.tin.summary` is `no_data` and the verification completes based on its other checks.
+- Document when `business_verification` and `risk_check` are `null`: until the verification is `success` or `failed`, and after that only when the business search found no match and the other checks produced no results.
+
+### 2020-09-14_1.838.3
+
+- `/protect/compute` may return `SESSION_NOT_READY` (retry) or the new `SESSION_INELIGIBLE` (do not retry) for link-session models, and `SESSION_INELIGIBLE` for device-session models that can never be scored. Update the endpoint description to say which code means retry and which means stop.
+
+### 2020-09-14_1.838.2
+
+- Tighten the `persistent_account_id` description and name the Sandbox institutions that return it.
+
+### 2020-09-14_1.838.1
+
+- Document which custom Sandbox user fields Sandbox generates data for when they're omitted, and which account types use `numbers`, `liability`, and `inflow_model`. Correct the `TransactionOverride` description, which said every account gets random transactions, and the `OverrideAccountType` description, which implied every account type and subtype pair is supported.
+
+### 2020-09-14_1.838.0
+
+- Publish the `BUSINESS_VERIFICATION` `STATUS_UPDATED` webhook schema and example. The webhook is sent whenever a business verification's status changes, including when it moves to `pending_review` and when it reaches `success` or `failed`.
+- Clarify Business Verification request behavior and result interpretation, including verification statuses (with `pending_review`), match summaries, scores, address validation, website analysis, industry classification, and unavailable results.
+- Remove `not_applicable` from the `digital_presence_check.status` enum. It was never returned; `digital_presence_check` is `null` when website analysis isn't enabled.
+- Make `risk_check.score` non-nullable. It is always returned when `risk_check` is present.
+
+### 2020-09-14_1.837.0
+
+- Add the `ITEMS_OMITTED` warning code to `/cra/report/get`: one warning per Item left out of a `CLIENT_USER` report because it had an error, expired consent or no shared accounts, with the Item's `item_id` and error in `cause`. Send the user through Link update mode to repair the Item, then refresh the report. It is not returned for `PLAID_NETWORK` reports.
+
+### 2020-09-14_1.836.3
+
+- Remove the external docs URL for `/protect/user/insights/get`.
+
+### 2020-09-14_1.836.2
+
+- Update `/credit/audit_copy_token/create` and `/credit/audit_copy_token/update` to describe Asset Report tokens as the supported input.
+
+### 2020-09-14_1.836.1
+
+- Internal changes only.
+
+### 2020-09-14_1.836.0
+
+- Internal changes only.
+
+### 2020-09-14_1.835.12
+
+- Document limits and timeouts for `/beta/webhook_events/list`: a request can include up to 100 `item_ids`, and up to 10 values each in `webhook_types` and `webhook_codes`. A request that takes too long fails with `REQUEST_TIMEOUT` (HTTP 504); the description explains how to narrow the request.
+
+### 2020-09-14_1.835.11
+
+- Allow `/cra/check_report/partner_insights/get` to be called with an OAuth2 access token carrying the `cra:read` scope, including a delegated token. Existing `client_id` and `secret` authentication is unchanged.
+
+### 2020-09-14_1.835.10
+
+- Fix the Auth docs links in the `account_filters` description on `/link/token/create` and the `/auth/get` and `/processor/auth/get` descriptions, and reword these descriptions to say that checking, savings, and cash management accounts are eligible for Auth by default.
+
+### 2020-09-14_1.835.9
+
+- Add `buy now pay later` as a loan account subtype, for buy now, pay later provider accounts.
+
+### 2020-09-14_1.835.8
+
+- `/transactions/refresh` and `/processor/transactions/refresh` now work on Capital One (`ins_128026`) Items that contain only non-depository accounts, unless the Item was created before May 18, 2026 and hasn't been through update mode since. Those Items still return `PRODUCTS_NOT_SUPPORTED`.
+
+### 2020-09-14_1.835.7
+
+- Deprecate `/processor/stripe/bank_account_token/create`. New Stripe integrations should use `/processor/token/create` with `processor` set to `stripe`, and existing integrations must migrate by July 12, 2027.
+- Remove the pointer to `/processor/stripe/bank_account_token/create` from the `/processor/token/create` description.
+- Document that some UK banks accept only the consent's `reference` on payments made with `/payment_initiation/consent/payment/execute`, and that the value sent is returned as `adjusted_reference`.
+- Fix the `externalDocs` links for `/protect/cash_advance/decision/create`, `/protect/cash_advance/repayment/create`, and `/protect/cash_advance/feedback/upload` to point to the docs anchors.
+- Document the validations a `/protect/cash_advance/feedback/upload` file must pass to be accepted.
+- Document `/beta/cash_advance/income_insights/v1/get`, which returns a user's top income streams for Cash Advance Index, and clarify that its `next_payment_amount` is the top stream's monthly net income, not the amount of the next payment.
+- Note in the `/auth/get`, `/processor/auth/get`, and `account_filters` descriptions that brokerage, money market, HSA, and limited purpose checking accounts can be enabled for use with Auth.
+
+### 2020-09-14_1.835.5
+
+- Show `cra_home_lending_voa` request, response, report format, and webhook product values in the public API docs for `/link/token/create`, `/cra/report/create`, `/cra/report/get`, and `CRA_REPORT_READY`.
+
+### 2020-09-14_1.835.4
+
+- (pre-release) `/business_verification/create` and `/business_verification/get` can return `pending_review` as the overall `status` when a screening hit requires review before the verification can complete.
+
+### 2020-09-14_1.835.3
+
+- Clarify when `options.min_last_updated_datetime` is required on `/accounts/balance/get` and `/processor/balance/get` for Capital One (`ins_128026`). Capital One Items created or updated through update mode since May 18, 2026 provide real-time balances for all accounts and ignore it. Customers who may have older Capital One Items should keep providing it for Items with non-depository accounts. Behavior is unchanged.
+
+### 2020-09-14_1.835.2
+
+- Allow `/cra/report/create` to be called with an OAuth2 access token carrying the new `cra:refresh` scope, including a delegated token. Existing `client_id` and `secret` authentication is unchanged.
+
+### 2020-09-14_1.835.1
+
+- Remove references to the retired Link Recovery beta from the `EVENTS` and `SESSION_FINISHED` webhook descriptions.
+
+### 2020-09-14_1.835.0
+
+- Added `error_code_reason`, `documentation_url` and `suggested_action` to `CheckReportRepairableItem`. These fields were already returned and are now documented.
+
+### 2020-09-14_1.834.0
+
+- Add `/wallet/payee/verification/create` and `/wallet/payee/verification/get` to check a payee name against the account holder name before a payout, and an optional `payee_verification_id` on `/wallet/transaction/execute`. These are hidden from public documentation until they are generally available.
+
+### 2020-09-14_1.833.1
+
+- Document the 31-day Consumer Report history requirement for generating an Employment Refresh PDF with `/cra/check_report/verification/pdf/get`.
+
+### 2020-09-14_1.833.0
+
+- Add the beta `/beta/incidents/v1/get` contract and required incidents, planned maintenance, and announcements to `/beta/issues/v1/match`.
+
+### 2020-09-14_1.832.0
+
+- (pre-release) `/business_verification/create` and `/business_verification/get` add `business_verification.business_details.website_analysis`, the social media profiles and review site listings the data provider found during website analysis, with a confidence level for each and the rating, review count, and summary of each listing. It is `null` when the verification did not include website analysis.
+
+### 2020-09-14_1.831.1
+
+- `balances.last_updated_datetime` is no longer returned for Capital One (`ins_128026`) accounts, because Capital One now provides real-time balances. It is now returned only for Apple Card (`ins_136439`).
+
+### 2020-09-14_1.831.0
+
+- (pre-release) Add `cra` to `Products`. On `/link/token/create`, `products: ["cra"]` with `cra_report_parameter.is_embedded_cra_consent: true` requests a consent-only Plaid Check Link session for the precomputed insights named in `cra_report_parameter.products`.
+
+### 2020-09-14_1.830.0
+
+- (pre-release) Add `is_embedded_cra_consent` to `cra_report_parameter` on `/link/token/create` to request an Embedded CRA Consent session.
+
+### 2020-09-14_1.829.0
+
+- [Breaking] (pre-release) Require `template_id` and remove request `options` for `/business_verification/create`; checks are configured by the selected template.
+- (pre-release) Return the applied template as `template: { id, version }` from `/business_verification/create` and `/business_verification/get`, matching Identity Verification.
+- (pre-release) Add optional, nullable `is_idempotent` only to `/business_verification/create`. Duplicate creates return HTTP 400 unless this flag is `true`, which returns the existing verification without changing inputs or rerunning checks.
+
+### 2020-09-14_1.828.2
+
+- Add `coinbase` to the `processor` enum on `/processor/token/create`, for creating processor tokens for the Coinbase integration.
+
+### 2020-09-14_1.828.1
+
+- Add the optional `additional_consented_products` field to `options` in `/sandbox/public_token/create`, matching the `/link/token/create` field of the same name. The field is hidden from public documentation until it is generally available.
+
+### 2020-09-14_1.828.0
+
+- [Breaking for Go] Mark `personal_finance_category` and `counterparties` in `Transaction` required to match API behavior: both are always returned. `personal_finance_category` is `null` when it isn't requested, and `counterparties` is `[]` when there are none. Python client libraries older than 11.3.0 that don't request the counterparty beta now also receive `counterparties`, as `[]`.
+- [Breaking for Go] Mark `primary` and `detailed` in `PersonalFinanceCategory` nullable to match API behavior: `/transactions/enrich` returns `null` when enrichment finds no category, and Base Report transactions return `null` when a stored category has no value. API responses don't change.
+
+### 2020-09-14_1.827.0
+
+- [Breaking for Go] Mark `names`, `phone_numbers`, `emails` and `addresses` in `Owner` nullable to match API behavior: some identity and Base Report owners return `null` for an empty list.
+- [Breaking for Go] Mark `primary` in `Address` required to match API behavior: it's always returned, including `false`.
+
+### 2020-09-14_1.826.0
+
+- Add `error_code` to `CraCreditProfileLendScore`, returned in `report.lend_scores` by `/cra/credit_profile/report/get` and in `attributes.lend_scores` for the `cra_qualify` product in `/cra/report/get`. It names why the LendScore could not be computed, using the same codes as `scores[].error_code` on the LendScore product, and is `null` when a score was computed. `error_reason` is unchanged.
+
+### 2020-09-14_1.825.1
+
+- Add `force_product_error` to the custom Sandbox user configuration, for testing a product request that fails after the Item is created.
+
+### 2020-09-14_1.825.0
+
+- [Breaking for Go] Add `warnings` as an array of objects with a `warning_code` field, currently `TIN_VERIFICATION_UNAVAILABLE`, to `/business_verification/create` and `/business_verification/get` responses. The array is empty when there are no warnings for the business verification. Go response constructors now require a `warnings` argument.
+
+### 2020-09-14_1.824.0
+
+- Add `other` to the `InstitutionsSearchAccountFilter` model and mark it nullable. No request or response references this model, so API behavior is unchanged.
+
+### 2020-09-14_1.823.4
+
+- `original_purchase_datetime` in `HoldingTaxLot` is returned without trailing zero milliseconds, for example `2021-03-01T00:00:00Z` instead of `2021-03-01T00:00:00.000Z`. The value is the same.
+
+### 2020-09-14_1.823.3
+
+- Document the `INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE` webhook as firing when an Item's historical investment transaction pull is completed, and that `/investments/transactions/get` may return only a short recent history of transactions (typically up to 30 days) until it fires.
+- Add `HISTORICAL_UPDATE` to the `webhook_code` values accepted by `/sandbox/item/fire_webhook`, to fire an `INVESTMENTS_TRANSACTIONS: HISTORICAL_UPDATE` webhook for a Sandbox Item.
+- Document `investments.async_update` on `/link/token/create`. It defaults to `false` for Plaid teams created before November 18, 2026; for Plaid teams created on or after that date, it is ignored and the full history is always pulled asynchronously after Link.
+- Document that `options.async_update` on `/investments/transactions/get` is ignored, and the extraction is always asynchronous, for Plaid teams created on or after November 18, 2026.
+
+### 2020-09-14_1.823.2
+
+- Point the documentation links for the `/cra/servicing/subscription/*` endpoints at the Servicing section of the Plaid Check API reference.
+
+### 2020-09-14_1.823.1
+
+- Document these Base Report fields in the API reference. They were already in the schema and client libraries but hidden from the docs.
+  - `base_report_version` and `exclude_transactions` in `base_report` in `/cra/check_report/create` and `cra_options.base_report` in `/link/token/create`.
+  - `exclude_transactions` in the `cra_base_report` product `options` in `/cra/report/create` and `cra_report_parameter.products` in `/link/token/create`.
+  - `holder_category` and `investments` on Base Report accounts in `/cra/check_report/base_report/get` and `/cra/report/get`.
+
+### 2020-09-14_1.823.0
+
+- Add `document_id` to `Owner`. Only `/identity/documents/uploads/get` returns it: the ID of the uploaded document the owner information came from, or `null`.
+- [Breaking for Go] Mark `documents` in `AccountIdentityDocumentUpload` and `risk_signals` in `IdentityDocumentUploadRiskInsights` required and nullable to match API behavior: `/identity/documents/uploads/get` returns `null` when an account has no uploaded documents or a document has no risk signals.
+
 # 52.2.0
 - Update both clients to [OpenAPI 2020-09-14_1.822.3](https://github.com/plaid/plaid-openapi/blob/2da9016c964c788e25c3ca8e0e5e5dbe9b7f5679/CHANGELOG.md).
 

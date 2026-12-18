@@ -112,6 +112,8 @@ export namespace ProcessorTokenCreateRequest {
         Anchorage: "anchorage",
         Affina: "affina",
         Whop: "whop",
+        Coinbase: "coinbase",
+        Upward: "upward",
     } as const;
     export type Processor = (typeof Processor)[keyof typeof Processor];
 }

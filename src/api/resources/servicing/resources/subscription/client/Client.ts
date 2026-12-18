@@ -43,9 +43,9 @@ export class SubscriptionClient {
      *         user_id: "user_id",
      *         scope: "PLAID_NETWORK",
      *         products: [{
-     *                 product: "cra_qualify",
+     *                 product: "cra_base_report",
      *                 version: "version",
-     *                 product: "cra_qualify"
+     *                 product: "cra_base_report"
      *             }]
      *     })
      */

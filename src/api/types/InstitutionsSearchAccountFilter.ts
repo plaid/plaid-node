@@ -10,6 +10,7 @@ export interface InstitutionsSearchAccountFilter {
     depository?: (Plaid.AccountSubtype | null)[] | undefined;
     credit?: (Plaid.AccountSubtype | null)[] | undefined;
     investment?: (Plaid.AccountSubtype | null)[] | undefined;
+    other?: (Plaid.AccountSubtype | null)[] | undefined;
     /** Accepts any additional properties */
     [key: string]: any;
 }

@@ -41,7 +41,7 @@ export interface Transfer {
     unauthorized_return_window: string | null;
     /** Deprecated for Plaid Ledger clients, use `expected_funds_available_date` instead. */
     expected_settlement_date: string | null;
-    /** The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer does return before this date, this field will be null. Only applies to debit transfers. This will be of the form YYYY-MM-DD. */
+    /** The expected date when funds from a transfer will be made available and can be withdrawn from the associated ledger balance, assuming the debit does not return before this date. If the transfer returns before this date, this field is null, unless Plaid guaranteed the transfer. Only applies to debit transfers. This will be of the form YYYY-MM-DD. */
     expected_funds_available_date?: (string | null) | undefined;
     /** The Plaid client ID that is the originator of this transfer. Only present if created on behalf of another client as a [Platform customer](https://plaid.com/docs/transfer/application/#originators-vs-platforms). */
     originator_client_id: string | null;

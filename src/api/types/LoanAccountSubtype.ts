@@ -4,6 +4,7 @@
 export const LoanAccountSubtype = {
     Auto: "auto",
     Business: "business",
+    BuyNowPayLater: "buy now pay later",
     Commercial: "commercial",
     CommercialLineOfCredit: "commercial line of credit",
     Construction: "construction",

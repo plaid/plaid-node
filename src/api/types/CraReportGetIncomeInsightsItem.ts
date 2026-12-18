@@ -13,7 +13,7 @@ export interface CraReportGetIncomeInsightsItem {
     item_id: Plaid.ItemId;
     /** The time when this Item's data was last retrieved from the financial institution prior to report generation. */
     last_updated_time: string;
-    /** The accounts on the Item used to generate the product. */
+    /** The accounts on the Item. Income Insights identifies income streams from `depository` accounts only; accounts of other types, such as investment accounts, are listed but aren't used. */
     accounts: Plaid.CraReportGetIncomeInsightsAccount[];
     /** Accepts any additional properties */
     [key: string]: any;

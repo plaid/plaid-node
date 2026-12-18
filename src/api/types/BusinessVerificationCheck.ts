@@ -3,15 +3,14 @@
 import type * as Plaid from "../index.js";
 
 /**
- * Results from the business identity verification check, which matches the submitted business information against data provider records. `officers` is one result for all submitted officers, as reported by the data provider. `registered_agent` compares the submitted officer names against the business's registered agent. Both are `no_input` when no officers were submitted.
+ * Results of matching submitted business information against provider records. `officers` returns a single match summary for all submitted officer names; `registered_agent` matches those names against the business's registered-agent records. Both are `no_input` when officer names were omitted. These name matches do not establish individual identity or beneficial ownership. Returned from creation. Until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn't apply (`status` is `not_applicable`), it has a `null` score, `no_data` match summaries, and `business_details` with `null` values and empty lists. When website analysis or industry classification ran without a business search match, this check has `status: failed` with the same empty results, alongside the website analysis and industry classification results.
  */
 export interface BusinessVerificationCheck {
     status: Plaid.BusinessVerificationStatusBusinessVerificationCheck;
-    /** A score from 0 to 100 indicating confidence in the business identity assessment. `null` when no score is available, including when industry classification succeeds without a business search result. */
+    /** Business identity confidence from 0 to 100. Higher scores indicate stronger evidence that the business information could be found and verified against external records. Interpret the score with the check status and field-level results; it is not a percentage probability or confirmation that every field matched. `null` means unavailable, not zero, including until the check finishes, when it doesn't apply, and when industry classification succeeds without a business search result. */
     score: number | null;
     name: Plaid.BusinessFieldMatchSummary;
     address: Plaid.BusinessAddressMatch;
-    website: Plaid.BusinessFieldMatchSummary;
     tin: Plaid.BusinessTinMatch;
     officers: Plaid.BusinessFieldMatchSummary;
     registered_agent: Plaid.BusinessFieldMatchSummary;

@@ -6,10 +6,16 @@ import type * as Plaid from "../index.js";
  * BetaIssuesV1MatchResponse defines the response schema for `/beta/issues/v1/match`.
  */
 export interface BetaIssuesV1MatchResponse {
-    /** The identifier of the Item used to match issues. */
+    /** The identifier of the Item used to match support information. */
     item_id: string;
-    /** Issues matched to the Item. An empty list indicates that no matching issues were found. */
+    /** Known issues matched to the Item. May be empty. */
     issues: Plaid.BetaIssuesV1Issue[];
+    /** Institution incidents matched to the Item. May be empty. */
+    incidents: Plaid.SupportApiIncident[];
+    /** Planned maintenance matched to the Item. May be empty. */
+    planned_maintenance: Plaid.SupportApiPlannedMaintenance[];
+    /** Announcements matched to the Item. May be empty. */
+    announcements: Plaid.SupportApiAnnouncement[];
     request_id: Plaid.RequestId;
     /** Accepts any additional properties */
     [key: string]: any;

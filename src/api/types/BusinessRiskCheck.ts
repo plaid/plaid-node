@@ -3,11 +3,11 @@
 import type * as Plaid from "../index.js";
 
 /**
- * Results from the business risk assessment check
+ * Results from the business risk assessment check. Returned from creation. `score` is `null` until the check finishes (`status` is `waiting_for_prerequisite` or `active`), and for a sole proprietor, where the check doesn't apply (`status` is `not_applicable`). Missing risk evidence isn't treated as a failure, so when neither the business search nor website analysis returned risk evidence, `status` is `success` and `score` is `null`.
  */
 export interface BusinessRiskCheck {
     status: Plaid.BusinessVerificationStatusRiskCheck;
-    /** A score from 0 to 100 indicating the risk assessment for the business. `null` if no risk score is available for this verification. Industry classification may still be available when the risk score is `null`. A completed check can have `status: failed` and a `null` score when the risk assessment could not be completed; this does not represent a score of zero or a high-risk assessment. Read `status` separately to determine the check outcome; `null` does not mean the check is still running. */
+    /** Business risk score from 0 to 100. Higher scores indicate lower assessed risk. The score is the one behind `status`: the website risk score when the website risk rating alone failed the check or the business search found no business, a combined score when the business search and website risk scores were weighed together, and otherwise the business search risk score. Interpret the score with the check status and field-level results; it is not a percentage probability. Use `status` to determine the check outcome. `null` means unavailable, not zero: the check hasn't finished or doesn't apply, or neither the business search nor website analysis returned risk evidence. */
     score: number | null;
     /** Accepts any additional properties */
     [key: string]: any;

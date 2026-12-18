@@ -14,7 +14,7 @@ export interface PaymentInitiationPaymentReverseRequest {
     /** The ID of the payment to reverse */
     payment_id: string;
     idempotency_key: Plaid.WalletTransactionIdempotencyKey;
-    /** A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. */
+    /** A reference for the refund. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same. */
     reference: string;
     amount?: Plaid.PaymentAmountToRefund;
     /** The counterparty's birthdate, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) (YYYY-MM-DD) format. */

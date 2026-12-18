@@ -12,7 +12,7 @@ export interface ProtectUserEventWebhook {
     webhook_code: string;
     /** The event ID of the user event that occurred. */
     event_id: string;
-    /** The type of user event that occurred. Possible values include `LINK_COMPLETE` (the Link session has finished and a Trust Index score has been computed without waiting for transaction extraction) and `PROTECT_RUN_FINISH` (extraction-required scoring is complete, including transaction extraction; may arrive 30 seconds or more after Link completion). */
+    /** The type of user event that occurred. For Trust Index Link session models, use `PROTECT_RUN_FINISH` as the trigger to call `/protect/compute`. If transaction extraction is required, `PROTECT_RUN_FINISH` may arrive 30 seconds or more after Link completion. `LINK_COMPLETE` is deprecated and still delivered for eligible Link sessions. It signals that Link finished, but scoring inputs may still be pending. Do not use it as a scoring trigger. */
     event_type: string;
     /** The timestamp of the event, in [ISO 8601](https://wikipedia.org/wiki/ISO_8601) format, e.g. `"2017-09-14T14:42:19.350Z"` */
     timestamp: string;

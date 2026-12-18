@@ -18,6 +18,8 @@ export interface CraReportGetIncomeInsightsStream {
     income_metrics: Plaid.CraIncomeMetrics;
     /** The transactions data for the income stream ordered by ascending date. Only populated when `scope` is `CLIENT_USER`; empty for any other scope. */
     transactions: Plaid.CraIncomeTransaction[];
+    /** The number of transactions that make up this income stream over the report's requested lookback window (`days_requested`). Unlike `transactions`, this is populated for every `scope`. */
+    transaction_count: number;
     /** Accepts any additional properties */
     [key: string]: any;
 }

@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * An account used to generate `cra_home_lending`, with its owners, identity match scores, and primary account prediction.
+ * An account used to generate `cra_home_lending_insights`, with its owners, identity match scores, and primary account prediction.
  */
 export interface CraReportGetHomeLendingAccount {
     /**

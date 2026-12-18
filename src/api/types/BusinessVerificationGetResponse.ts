@@ -7,6 +7,7 @@ import type * as Plaid from "../index.js";
  */
 export interface BusinessVerificationGetResponse {
     id: Plaid.BusinessVerificationId;
+    template: Plaid.BusinessVerificationTemplateReference;
     client_user_id: Plaid.ClientUserId;
     created_at: Plaid.Timestamp;
     completed_at: Plaid.TimestampNullable | null;
@@ -16,9 +17,11 @@ export interface BusinessVerificationGetResponse {
     search_terms: Plaid.BusinessSearchTerms;
     business_verification: Plaid.BusinessVerificationCheck | null;
     risk_check: Plaid.BusinessRiskCheck | null;
-    digital_presence_check: Plaid.BusinessDigitalPresenceCheck | null;
+    watchlist_screening: Plaid.BusinessWatchlistScreeningCheck | null;
     request_id: Plaid.RequestId;
     shareable_url: Plaid.BusinessVerificationShareableUrl | null;
+    /** Warnings about unavailable or incomplete verification data. An empty array means there are no warnings for this business verification. */
+    warnings: Plaid.BusinessVerificationWarning[];
     /** Accepts any additional properties */
     [key: string]: any;
 }

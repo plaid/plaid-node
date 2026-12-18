@@ -7,7 +7,7 @@ import type * as Plaid from "../index.js";
  */
 export interface CraReportCreateUltraFicoScoreRequest {
     ultrafico_score_version: Plaid.CraUltraFicoScoreVersion;
-    /** Client-generated identifier used to correlate a scoring request with its result. */
+    /** Client-generated identifier used to correlate a scoring request with its result. Nonempty values must be unique within `ultrafico_score_requests`. */
     request_correlation_id?: string | undefined;
     /** FICO-provided identifier for a scoring request. Only provide this for a FICO-led flow. */
     fico_scoring_request_id?: string | undefined;

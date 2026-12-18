@@ -49,8 +49,7 @@ export class CraReportClient {
      *                 product: "cra_base_report"
      *             }],
      *         scope: "PLAID_NETWORK",
-     *         decision_stage: "PREQUALIFICATION",
-     *         consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT"
+     *         decision_stage: "PREQUALIFICATION"
      *     })
      */
     public create(
@@ -166,8 +165,7 @@ export class CraReportClient {
      *                 version: "version",
      *                 product: "cra_qualify"
      *             }],
-     *         decision_stage: "PREQUALIFICATION",
-     *         consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT"
+     *         decision_stage: "PREQUALIFICATION"
      *     })
      */
     public get(

@@ -27,7 +27,15 @@ describe("ProfileClient", () => {
                 date_retrieved: "2024-01-15T10:30:00Z",
                 inquiry_type: "SOFT_INQUIRY",
                 client_report_id: "loan-app-12345",
-                lend_scores: [{ score: null, reason_codes: ["reason_codes"], variant: "variant", error_reason: null }],
+                lend_scores: [
+                    {
+                        score: null,
+                        reason_codes: ["reason_codes"],
+                        variant: "variant",
+                        error_reason: null,
+                        error_code: null,
+                    },
+                ],
                 cashflow_insights_attributes: { key: "value" },
                 network_insights_attributes: { key: "value" },
                 metadata: null,

@@ -12,7 +12,7 @@ export interface WatchlistScreeningEntityUpdateRequest {
     entity_watchlist_screening_id: Plaid.EntityWatchlistScreeningId;
     search_terms?: Plaid.UpdateEntityScreeningRequestSearchTerms | null;
     assignee?: Plaid.DashboardUserId;
-    status?: Plaid.WatchlistScreeningStatus;
+    status?: Plaid.UpdateWatchlistScreeningStatus;
     client_user_id?: Plaid.ClientUserId;
     reset_fields?: Plaid.WatchlistScreeningEntityUpdateRequestResettableFieldList | null;
 }

@@ -19,7 +19,6 @@ describe("CraReportClient", () => {
             products: [{ product: "cra_base_report", version: "version" }],
             scope: "PLAID_NETWORK",
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = {
             report_id: "cra-report-production-3c9d2a71-5e4b-4f0a-8b6d-7a1e9f2c4b58",
@@ -45,7 +44,6 @@ describe("CraReportClient", () => {
             ],
             scope: "PLAID_NETWORK",
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -67,7 +65,6 @@ describe("CraReportClient", () => {
             ],
             scope: "PLAID_NETWORK",
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -95,7 +92,6 @@ describe("CraReportClient", () => {
                 ],
                 scope: "PLAID_NETWORK",
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.BadRequestError);
     });
@@ -117,7 +113,6 @@ describe("CraReportClient", () => {
             ],
             scope: "PLAID_NETWORK",
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -145,7 +140,6 @@ describe("CraReportClient", () => {
                 ],
                 scope: "PLAID_NETWORK",
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.UnauthorizedError);
     });
@@ -167,7 +161,6 @@ describe("CraReportClient", () => {
             ],
             scope: "PLAID_NETWORK",
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -195,7 +188,6 @@ describe("CraReportClient", () => {
                 ],
                 scope: "PLAID_NETWORK",
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.TooManyRequestsError);
     });
@@ -217,7 +209,6 @@ describe("CraReportClient", () => {
             ],
             scope: "PLAID_NETWORK",
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -245,7 +236,6 @@ describe("CraReportClient", () => {
                 ],
                 scope: "PLAID_NETWORK",
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.InternalServerError);
     });
@@ -263,7 +253,6 @@ describe("CraReportClient", () => {
             user_id: "user_id",
             products: [{ product: "cra_qualify", version: "version" }],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = {
             report: {
@@ -358,7 +347,6 @@ describe("CraReportClient", () => {
                 },
             ],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -376,7 +364,6 @@ describe("CraReportClient", () => {
             user_id: "user_id",
             products: [{ product: "cra_qualify", version: "version" }],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = {
             report: {
@@ -427,24 +414,7 @@ describe("CraReportClient", () => {
                                                 },
                                             ],
                                         },
-                                        owners: [
-                                            {
-                                                names: ["names"],
-                                                phone_numbers: [{ data: "data", primary: true, type: "home" }],
-                                                emails: [{ data: "data", primary: true, type: "primary" }],
-                                                addresses: [
-                                                    {
-                                                        data: {
-                                                            city: null,
-                                                            region: null,
-                                                            street: null,
-                                                            postal_code: null,
-                                                            country: null,
-                                                        },
-                                                    },
-                                                ],
-                                            },
-                                        ],
+                                        owners: [{ names: null, phone_numbers: null, emails: null, addresses: null }],
                                         ownership_type: null,
                                         consumer_disputes: [
                                             {
@@ -559,7 +529,6 @@ describe("CraReportClient", () => {
                 },
             ],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -580,7 +549,6 @@ describe("CraReportClient", () => {
                 { product: "cra_qualify", version: "version" },
             ],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -607,7 +575,6 @@ describe("CraReportClient", () => {
                     },
                 ],
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.BadRequestError);
     });
@@ -628,7 +595,6 @@ describe("CraReportClient", () => {
                 { product: "cra_qualify", version: "version" },
             ],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -655,7 +621,6 @@ describe("CraReportClient", () => {
                     },
                 ],
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.UnauthorizedError);
     });
@@ -676,7 +641,6 @@ describe("CraReportClient", () => {
                 { product: "cra_qualify", version: "version" },
             ],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -703,7 +667,6 @@ describe("CraReportClient", () => {
                     },
                 ],
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.TooManyRequestsError);
     });
@@ -724,7 +687,6 @@ describe("CraReportClient", () => {
                 { product: "cra_qualify", version: "version" },
             ],
             decision_stage: "PREQUALIFICATION",
-            consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
         };
         const rawResponseBody = null;
 
@@ -751,7 +713,6 @@ describe("CraReportClient", () => {
                     },
                 ],
                 decision_stage: "PREQUALIFICATION",
-                consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT",
             });
         }).rejects.toThrow(Plaid.InternalServerError);
     });

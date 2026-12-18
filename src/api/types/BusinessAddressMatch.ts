@@ -3,7 +3,7 @@
 import type * as Plaid from "../index.js";
 
 /**
- * How the submitted address matched data provider records, and how the provider validated it.
+ * How the submitted address matched data provider records, and how the provider validated it. `summary` describes matching the submitted address to business records. `validation` describes standardization and validation against postal records.
  */
 export interface BusinessAddressMatch {
     summary: Plaid.MatchSummaryCode;

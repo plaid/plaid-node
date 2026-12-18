@@ -4,7 +4,7 @@
  * The category of an income stream.
  */
 export interface CashAdvanceIncomeCategory {
-    /** The primary income category, for example `EARNED_INCOME`, `RETIREMENT`, or `BENEFITS`. `null` if the category could not be determined. */
+    /** The primary income category: `EARNED_INCOME`, `RETIREMENT`, or `BENEFITS`. Only streams in these categories are returned. */
     primary: string | null;
     /** Accepts any additional properties */
     [key: string]: any;

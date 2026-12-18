@@ -5,5 +5,6 @@ export const Form1099Type = {
     Form1099TypeUnknown: "FORM_1099_TYPE_UNKNOWN",
     Form1099TypeMisc: "FORM_1099_TYPE_MISC",
     Form1099TypeK: "FORM_1099_TYPE_K",
+    Form1099TypeNec: "FORM_1099_TYPE_NEC",
 } as const;
 export type Form1099Type = (typeof Form1099Type)[keyof typeof Form1099Type];

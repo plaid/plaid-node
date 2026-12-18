@@ -13,6 +13,8 @@
  *
  * `US_TAX_1099_K`: A 1099-K tax form reporting payment card and third-party network transactions.
  *
+ * `US_TAX_1099_NEC`: A Form 1099-NEC reporting nonemployee compensation.
+ *
  * `US_STUDENT_I20`: A Certificate of Eligibility for Nonimmigrant Student Status (Form I-20) issued by a US school.
  *
  * `US_MILITARY_ERAS`: An electronic Retirement Account Statement (eRAS) issued by the US military.

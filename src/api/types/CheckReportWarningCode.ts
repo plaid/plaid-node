@@ -8,10 +8,13 @@
  * `TRANSACTIONS_UNAVAILABLE`: Transactions information associated with Credit and Depository accounts are unavailable.
  *
  * `USER_FRAUD_ALERT`: The user has placed a fraud alert on their Plaid Check consumer report due to suspected fraud. Please note that when a fraud alert is in place, the recipient of the consumer report has an obligation to verify the consumer's identity.
+ *
+ * `ITEMS_OMITTED`: An Item was left out of the report because it had an error, expired consent or no shared accounts when the report was created. The `cause` contains the Item's `item_id` and its error. Send the user through Link update mode to repair the Item, then refresh the report. Returned only by `/cra/report/get`, and not for `PLAID_NETWORK` reports.
  */
 export const CheckReportWarningCode = {
     IdentityUnavailable: "IDENTITY_UNAVAILABLE",
     TransactionsUnavailable: "TRANSACTIONS_UNAVAILABLE",
     UserFraudAlert: "USER_FRAUD_ALERT",
+    ItemsOmitted: "ITEMS_OMITTED",
 } as const;
 export type CheckReportWarningCode = (typeof CheckReportWarningCode)[keyof typeof CheckReportWarningCode];

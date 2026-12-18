@@ -11,18 +11,48 @@ import type * as Plaid from "../../../../index.js";
  *                 version: "version",
  *                 product: "cra_qualify"
  *             }],
- *         decision_stage: "PREQUALIFICATION",
- *         consumer_report_permissible_purpose: "ACCOUNT_REVIEW_CREDIT"
+ *         decision_stage: "PREQUALIFICATION"
  *     }
  */
 export interface CraReportGetRequest {
     user_id: Plaid.NewUserId;
-    /** The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. */
+    /** The requested products and their versions, e.g. `[{"product":"cra_income_insights","version":"V2"}]`. `cra_base_report`, `cra_home_lending_voa`, `cra_prism`, and `cra_ultrafico` require a `scope` of `CLIENT_USER`. `cra_qualify` and `cra_home_lending` require a `scope` of `PLAID_NETWORK`. */
     products: Plaid.CraReportGetRequestProduct[];
     scope?: Plaid.CraReportScope;
-    decision_stage: Plaid.CraReportDecisionStage;
     /**
+     * The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.
+     *
+     * Allowable permissible purposes for `PREQUALIFICATION`:
+     *
+     * - `WRITTEN_INSTRUCTION_PREQUALIFICATION`
+     *
+     * Allowable permissible purposes for `DECISIONING`:
+     *
+     * - `ELIGIBILITY_FOR_GOVT_BENEFITS`
+     * - `EXTENSION_OF_CREDIT`
+     * - `INSURANCE_UNDERWRITING`
+     * - `LEGITIMATE_BUSINESS_NEED_OTHER`
+     * - `LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING`
+     * - `WRITTEN_INSTRUCTION_OTHER`
+     *
+     * Allowable permissible purposes for `SERVICING`:
+     *
+     * - `ACCOUNT_REVIEW_CREDIT`
+     * - `ACCOUNT_REVIEW_NON_CREDIT`
+     * - `SECONDARY_INVESTOR`
+     * - `WRITTEN_INSTRUCTION_OTHER`
+     *
+     * If an incompatible `decision_stage` and `consumer_report_permissible_purpose` pairing is requested, an `INVALID_FIELD` error is returned. If your client isn't yet enabled for a given `decision_stage` on a product, a `DECISION_STAGE_NOT_ENABLED` error is returned instead (contact your Plaid account manager to enable it).
+     */
+    decision_stage: CraReportGetRequest.DecisionStage;
+    /**
+     * Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+     *
      * Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
+     *
+     * `ACCOUNT_REVIEW_CREDIT`: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).
+     *
+     * `ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).
      *
      * `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
      *
@@ -37,15 +67,54 @@ export interface CraReportGetRequest {
      * `ELIGIBILITY_FOR_GOVT_BENEFITS`: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).
      *
      * `INSURANCE_UNDERWRITING`: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).
+     *
+     * `SECONDARY_INVESTOR`: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).
      */
-    consumer_report_permissible_purpose: CraReportGetRequest.ConsumerReportPermissiblePurpose;
-    /** A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER`. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request. */
+    consumer_report_permissible_purpose?: CraReportGetRequest.ConsumerReportPermissiblePurpose;
+    /** A unique ID identifying a Consumer Report. Like all Plaid identifiers, this ID is case sensitive. Required when `scope` is `CLIENT_USER` or `decision_stage` is `SERVICING`; for `SERVICING`, pass the `report_id` from the `CRA_REPORT_UPDATED` webhook. When provided, that specific report is returned. Otherwise, the report is built from the user's latest Plaid Network data, and the request returns a `REPORT_NOT_FOUND` error if that data is missing or expired. Omit this field when retrieving a report without a prior `/cra/report/create` or `/link/token/create` request. */
     report_id?: string;
 }
 
 export namespace CraReportGetRequest {
     /**
+     * The stage in the credit or other eligibility decisioning lifecycle for which a given report will be utilized.
+     *
+     * Allowable permissible purposes for `PREQUALIFICATION`:
+     *
+     * - `WRITTEN_INSTRUCTION_PREQUALIFICATION`
+     *
+     * Allowable permissible purposes for `DECISIONING`:
+     *
+     * - `ELIGIBILITY_FOR_GOVT_BENEFITS`
+     * - `EXTENSION_OF_CREDIT`
+     * - `INSURANCE_UNDERWRITING`
+     * - `LEGITIMATE_BUSINESS_NEED_OTHER`
+     * - `LEGITIMATE_BUSINESS_NEED_TENANT_SCREENING`
+     * - `WRITTEN_INSTRUCTION_OTHER`
+     *
+     * Allowable permissible purposes for `SERVICING`:
+     *
+     * - `ACCOUNT_REVIEW_CREDIT`
+     * - `ACCOUNT_REVIEW_NON_CREDIT`
+     * - `SECONDARY_INVESTOR`
+     * - `WRITTEN_INSTRUCTION_OTHER`
+     *
+     * If an incompatible `decision_stage` and `consumer_report_permissible_purpose` pairing is requested, an `INVALID_FIELD` error is returned. If your client isn't yet enabled for a given `decision_stage` on a product, a `DECISION_STAGE_NOT_ENABLED` error is returned instead (contact your Plaid account manager to enable it).
+     */
+    export const DecisionStage = {
+        Prequalification: "PREQUALIFICATION",
+        Decisioning: "DECISIONING",
+        Servicing: "SERVICING",
+    } as const;
+    export type DecisionStage = (typeof DecisionStage)[keyof typeof DecisionStage];
+    /**
+     * Required when the report scope is `PLAID_NETWORK` or `CLIENT_USER`.
+     *
      * Describes the reason you are generating a Consumer Report for this user. The purpose must be one of the allowable permissible purposes for the `decision_stage`.
+     *
+     * `ACCOUNT_REVIEW_CREDIT`: In connection with a consumer credit transaction for the review or collection of an account pursuant to FCRA Section 604(a)(3)(A).
+     *
+     * `ACCOUNT_REVIEW_NON_CREDIT`: For a legitimate business need of the information to review a non-credit account provided primarily for personal, family, or household purposes to determine whether the consumer continues to meet the terms of the account pursuant to FCRA Section 604(a)(3)(F)(ii).
      *
      * `EXTENSION_OF_CREDIT`: In connection with a credit transaction initiated by and involving the consumer pursuant to FCRA Section 604(a)(3)(A).
      *
@@ -60,6 +129,8 @@ export namespace CraReportGetRequest {
      * `ELIGIBILITY_FOR_GOVT_BENEFITS`: In connection with an eligibility determination for a government benefit where the entity is required to consider an applicant's financial status pursuant to FCRA Section 604(a)(3)(D).
      *
      * `INSURANCE_UNDERWRITING`: In connection with the underwriting of insurance involving the consumer pursuant to FCRA Section 604(a)(3)(C).
+     *
+     * `SECONDARY_INVESTOR`: As a potential investor or servicer, or current insurer, in connection with a valuation of, or an assessment of the credit or prepayment risks associated with, an existing credit obligation pursuant to FCRA Section 604(a)(3)(E).
      */
     export const ConsumerReportPermissiblePurpose = {
         AccountReviewCredit: "ACCOUNT_REVIEW_CREDIT",

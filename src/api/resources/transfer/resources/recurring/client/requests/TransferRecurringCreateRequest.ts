@@ -37,7 +37,7 @@ export interface TransferRecurringCreateRequest {
     user_present?: boolean | null;
     /** The currency of the transfer amount. The default value is "USD". */
     iso_currency_code?: string;
-    /** The description of the recurring transfer. */
+    /** The description of the recurring transfer. Maximum of 15 characters. */
     description: string;
     /** Plaid's unique identifier for a test clock. This field may only be used when using the `sandbox` environment. If provided, the created `recurring_transfer` is associated with the `test_clock`. New originations are automatically generated when the associated `test_clock` advances. For more details, see [Simulating recurring transfers](https://plaid.com/docs/transfer/sandbox/#simulating-recurring-transfers). */
     test_clock_id?: string | null;

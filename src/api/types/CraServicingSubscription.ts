@@ -13,7 +13,9 @@ export interface CraServicingSubscription {
     /** The webhook URL Plaid sends report-update notifications to for this subscription, or null if none is set. */
     webhook?: (string | null) | undefined;
     /** The products this subscription covers, each with the options it is configured with. */
-    products: Plaid.CraSubscriptionProductConfig[];
+    products: Plaid.CraReportProduct[];
+    /** The number of days of history included in each report the subscription generates. Null for subscriptions without a `cadence`. */
+    days_requested?: (number | null) | undefined;
     /** Accepts any additional properties */
     [key: string]: any;
 }

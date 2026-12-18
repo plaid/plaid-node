@@ -17,7 +17,7 @@ describe("SubscriptionClient", () => {
         const rawRequestBody = {
             user_id: "user_id",
             scope: "PLAID_NETWORK",
-            products: [{ product: "cra_qualify", version: "version" }],
+            products: [{ product: "cra_base_report", version: "version" }],
         };
         const rawResponseBody = {
             subscription_id: "cra-sub-production-8f2b1c0a-3d4e-5f60-7a8b-9c0d1e2f3a4b",
@@ -39,7 +39,7 @@ describe("SubscriptionClient", () => {
             products: [
                 {
                     version: "version",
-                    product: "cra_qualify",
+                    product: "cra_base_report",
                 },
             ],
         });
@@ -59,8 +59,8 @@ describe("SubscriptionClient", () => {
             user_id: "user_id",
             scope: "PLAID_NETWORK",
             products: [
-                { product: "cra_qualify", version: "version" },
-                { product: "cra_qualify", version: "version" },
+                { product: "cra_base_report", version: "version" },
+                { product: "cra_base_report", version: "version" },
             ],
         };
         const rawResponseBody = null;
@@ -80,11 +80,11 @@ describe("SubscriptionClient", () => {
                 scope: "PLAID_NETWORK",
                 products: [
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                 ],
@@ -105,8 +105,8 @@ describe("SubscriptionClient", () => {
             user_id: "user_id",
             scope: "PLAID_NETWORK",
             products: [
-                { product: "cra_qualify", version: "version" },
-                { product: "cra_qualify", version: "version" },
+                { product: "cra_base_report", version: "version" },
+                { product: "cra_base_report", version: "version" },
             ],
         };
         const rawResponseBody = null;
@@ -126,11 +126,11 @@ describe("SubscriptionClient", () => {
                 scope: "PLAID_NETWORK",
                 products: [
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                 ],
@@ -151,8 +151,8 @@ describe("SubscriptionClient", () => {
             user_id: "user_id",
             scope: "PLAID_NETWORK",
             products: [
-                { product: "cra_qualify", version: "version" },
-                { product: "cra_qualify", version: "version" },
+                { product: "cra_base_report", version: "version" },
+                { product: "cra_base_report", version: "version" },
             ],
         };
         const rawResponseBody = null;
@@ -172,11 +172,11 @@ describe("SubscriptionClient", () => {
                 scope: "PLAID_NETWORK",
                 products: [
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                 ],
@@ -197,8 +197,8 @@ describe("SubscriptionClient", () => {
             user_id: "user_id",
             scope: "PLAID_NETWORK",
             products: [
-                { product: "cra_qualify", version: "version" },
-                { product: "cra_qualify", version: "version" },
+                { product: "cra_base_report", version: "version" },
+                { product: "cra_base_report", version: "version" },
             ],
         };
         const rawResponseBody = null;
@@ -218,11 +218,11 @@ describe("SubscriptionClient", () => {
                 scope: "PLAID_NETWORK",
                 products: [
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                     {
-                        product: "cra_qualify",
+                        product: "cra_base_report",
                         version: "version",
                     },
                 ],
@@ -393,6 +393,7 @@ describe("SubscriptionClient", () => {
                     { product: "cra_base_report", version: "version" },
                     { product: "cra_income_insights", version: "version" },
                 ],
+                days_requested: 1,
             },
             request_id: "eYupqX1mZkEuQRx",
         };
@@ -543,6 +544,7 @@ describe("SubscriptionClient", () => {
                     cadence: "DAILY",
                     webhook: "https://example.com/webhook",
                     products: [{ product: "cra_base_report", version: "version" }],
+                    days_requested: 1,
                 },
             ],
             request_id: "eYupqX1mZkEuQRx",

@@ -27,9 +27,11 @@ export interface WalletTransactionExecuteRequest {
     /** The `user_id` of the end user the transaction is for, as returned by [`/user/create`](https://plaid.com/docs/api/users/#usercreate). The user must have a `name` and either an email address or a phone number. Required for new integrations. */
     user_id?: string;
     /**
-     * A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces.
+     * A reference for the transaction. This must be a string of 6 to 18 characters containing only letters, numbers, and spaces. The characters must not all be the same.
      * Ensure that the `reference` field is unique for each transaction.
      */
     reference: string;
     originating_fund_source?: Plaid.OriginatingFundSource | null;
+    /** The ID of a payee verification from `/wallet/payee/verification/create`. The payout uses that check's result and does not run another check. Plaid rejects the request if the check is for a different wallet or a different payee account, or if the check's status is `ERROR`. */
+    payee_verification_id?: string;
 }

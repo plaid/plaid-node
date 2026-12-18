@@ -1,3 +1,4 @@
+export type { BetaIncidentsV1GetRequest } from "./BetaIncidentsV1GetRequest.js";
 export type { BetaIssuesV1GetRequest } from "./BetaIssuesV1GetRequest.js";
 export type { BetaIssuesV1ListRequest } from "./BetaIssuesV1ListRequest.js";
 export type { BetaIssuesV1MatchRequest } from "./BetaIssuesV1MatchRequest.js";

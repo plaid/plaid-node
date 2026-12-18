@@ -8,9 +8,9 @@ import type * as Plaid from "../../../../../../index.js";
  *         user_id: "user_id",
  *         scope: "PLAID_NETWORK",
  *         products: [{
- *                 product: "cra_qualify",
+ *                 product: "cra_base_report",
  *                 version: "version",
- *                 product: "cra_qualify"
+ *                 product: "cra_base_report"
  *             }]
  *     }
  */
@@ -20,6 +20,8 @@ export interface CraServicingSubscriptionCreateRequest {
     cadence?: Plaid.CraSubscriptionCadence | null;
     /** The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard. */
     webhook?: string;
-    /** The products included in this subscription. */
-    products: Plaid.CraSubscriptionProductConfig[];
+    /** The products included in this subscription. `options` are not supported for `cra_base_report` on servicing subscriptions. */
+    products: Plaid.CraReportProduct[];
+    /** The number of days of history to include in each report the subscription generates. Defaults to 184. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise. */
+    days_requested?: number | null;
 }

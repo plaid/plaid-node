@@ -7,6 +7,6 @@
  *     }
  */
 export interface BetaIssuesV1UnsubscribeRequest {
-    /** The customer-visible KI- or INC-prefixed identifier of the issue to unsubscribe from. */
+    /** The customer-visible KI-prefixed identifier of the known issue to unsubscribe from. Subscriptions to incidents are not currently supported. */
     issue_id: string;
 }

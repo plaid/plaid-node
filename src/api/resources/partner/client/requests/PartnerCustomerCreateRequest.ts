@@ -42,9 +42,9 @@ import type * as Plaid from "../../../../index.js";
 export interface PartnerCustomerCreateRequest {
     /** The company name of the end customer being created. This will be used to display the end customer in the Plaid Dashboard. It will not be shown to end users. */
     company_name: string;
-    /** Denotes whether or not the partner has completed attestation of diligence for the end customer to be created. */
+    /** Must be `true`. Confirms that the partner has completed diligence on the end customer to be created. */
     is_diligence_attested: boolean;
-    /** The products to be enabled for the end customer. If empty or `null`, this field will default to the products enabled for the reseller at the time this endpoint is called. */
+    /** The products to be enabled for the end customer. If empty or `null`, defaults to the products enabled for the reseller in the end customer's country, excluding Transfer. */
     products?: Plaid.Products[];
     /**
      * If `true`, the end customer's default Link customization will be set to match the partner's. You can always change the end customer's Link customization in the Plaid Dashboard. See the [Link Customization docs](https://plaid.com/docs/link/customization/) for more information. If you require the ability to programmatically create end customers using multiple different Link customization profiles, contact your Plaid account manager for assistance.
@@ -64,7 +64,7 @@ export interface PartnerCustomerCreateRequest {
     billing_contact?: Plaid.PartnerEndCustomerBillingContact;
     customer_support_info?: Plaid.PartnerEndCustomerCustomerSupportInfo;
     address: Plaid.PartnerEndCustomerAddress;
-    /** Denotes whether the partner has forwarded the Plaid bank addendum to the end customer. */
+    /** Must be `true`. Confirms that the partner has forwarded the Plaid bank addendum to the end customer. */
     is_bank_addendum_completed: boolean;
     assets_under_management?: Plaid.PartnerEndCustomerAssetsUnderManagement;
     /** A list of URIs indicating the destination(s) where a user can be forwarded after completing the Link flow; used to support OAuth authentication flows when launching Link in the browser or another app. URIs should not contain any query parameters. When used in Production, URIs must use https. To modify redirect URIs for an end customer after creating them, go to the end customer's [API page](https://dashboard.plaid.com/team/api) in the Dashboard. */

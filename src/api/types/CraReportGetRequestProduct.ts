@@ -17,7 +17,8 @@ export type CraReportGetRequestProduct =
     | Plaid.CraReportGetRequestProduct.CraLendScoreComplete
     | Plaid.CraReportGetRequestProduct.CraIncomeComplete
     | Plaid.CraReportGetRequestProduct.CraPrism
-    | Plaid.CraReportGetRequestProduct.CraUltrafico;
+    | Plaid.CraReportGetRequestProduct.CraUltrafico
+    | Plaid.CraReportGetRequestProduct.CraHomeLendingInsights;
 
 export namespace CraReportGetRequestProduct {
     export interface CraQualify extends Plaid.CraQualifyProduct {
@@ -66,5 +67,9 @@ export namespace CraReportGetRequestProduct {
 
     export interface CraUltrafico extends Plaid.CraUltraFicoProduct {
         product: "cra_ultrafico";
+    }
+
+    export interface CraHomeLendingInsights extends Plaid.CraHomeLendingInsightsProduct {
+        product: "cra_home_lending_insights";
     }
 }

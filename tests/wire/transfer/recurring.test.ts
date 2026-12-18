@@ -288,7 +288,7 @@ describe("RecurringClient", () => {
             type: "debit",
             network: "ach",
             amount: "amount",
-            description: "description",
+            description: "x",
             schedule: { interval_unit: "week", interval_count: 1, interval_execution_day: 1, start_date: "2023-01-15" },
             user: { legal_name: "legal_name" },
         };
@@ -311,7 +311,7 @@ describe("RecurringClient", () => {
                 type: "debit",
                 network: "ach",
                 amount: "amount",
-                description: "description",
+                description: "x",
                 schedule: {
                     interval_unit: "week",
                     interval_count: 1,
@@ -341,7 +341,7 @@ describe("RecurringClient", () => {
             type: "debit",
             network: "ach",
             amount: "amount",
-            description: "description",
+            description: "x",
             schedule: { interval_unit: "week", interval_count: 1, interval_execution_day: 1, start_date: "2023-01-15" },
             user: { legal_name: "legal_name" },
         };
@@ -364,7 +364,7 @@ describe("RecurringClient", () => {
                 type: "debit",
                 network: "ach",
                 amount: "amount",
-                description: "description",
+                description: "x",
                 schedule: {
                     interval_unit: "week",
                     interval_count: 1,
@@ -394,7 +394,7 @@ describe("RecurringClient", () => {
             type: "debit",
             network: "ach",
             amount: "amount",
-            description: "description",
+            description: "x",
             schedule: { interval_unit: "week", interval_count: 1, interval_execution_day: 1, start_date: "2023-01-15" },
             user: { legal_name: "legal_name" },
         };
@@ -417,7 +417,7 @@ describe("RecurringClient", () => {
                 type: "debit",
                 network: "ach",
                 amount: "amount",
-                description: "description",
+                description: "x",
                 schedule: {
                     interval_unit: "week",
                     interval_count: 1,
@@ -447,7 +447,7 @@ describe("RecurringClient", () => {
             type: "debit",
             network: "ach",
             amount: "amount",
-            description: "description",
+            description: "x",
             schedule: { interval_unit: "week", interval_count: 1, interval_execution_day: 1, start_date: "2023-01-15" },
             user: { legal_name: "legal_name" },
         };
@@ -470,7 +470,7 @@ describe("RecurringClient", () => {
                 type: "debit",
                 network: "ach",
                 amount: "amount",
-                description: "description",
+                description: "x",
                 schedule: {
                     interval_unit: "week",
                     interval_count: 1,

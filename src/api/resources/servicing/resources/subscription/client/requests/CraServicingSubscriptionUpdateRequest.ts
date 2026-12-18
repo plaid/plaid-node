@@ -12,7 +12,9 @@ export interface CraServicingSubscriptionUpdateRequest {
     subscription_id: Plaid.CraSubscriptionId;
     /** The URL to which the webhook should be sent. If provided, this will override the URL set in the dashboard. */
     webhook?: string;
-    /** The products included in this subscription. If provided, this replaces the subscription's entire product list. */
-    products?: Plaid.CraSubscriptionProductConfig[];
+    /** The products included in this subscription. If provided, this replaces the subscription's entire product list. `options` are not supported for `cra_base_report` on servicing subscriptions. */
+    products?: Plaid.CraReportProduct[];
+    /** The number of days of history to include in each report the subscription generates. Maximum is 731. If a value lower than 180 is provided, a minimum of 180 days of history will be requested. Resetting it restores the default of 184. Only supported for subscriptions with a `cadence`; must be null or omitted otherwise. */
+    days_requested?: number | null;
     reset_fields?: Plaid.CraServicingSubscriptionUpdateRequestResettableFieldList | null;
 }

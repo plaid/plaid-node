@@ -16,7 +16,7 @@ export interface CreditDocumentMetadata {
      *
      * For Document Income, this field will not be `null`, and the file type of the underlying document(s) will be the original file type uploaded by the user. For more details on available file types, see the [Document Income](https://plaid.com/docs/income/document-income) documentation.
      *
-     * This download URL can only be used once and expires after two minutes. To generate a new download URL, call `/credit/payroll_income/get` again.
+     * This download URL can only be used once and expires after 10 minutes. To generate a new download URL, call `/credit/payroll_income/get` again.
      */
     download_url: string | null;
     /**

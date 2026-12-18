@@ -5,6 +5,7 @@
  */
 export interface PartnerEndCustomerAssetsUnderManagement {
     amount: number;
+    /** The ISO-4217 currency code. Only `USD` is supported. */
     iso_currency_code: string;
     /** Accepts any additional properties */
     [key: string]: any;

@@ -19,7 +19,9 @@ export interface LinkTokenCreateRequestCraReportParameter {
     include_investments?: (boolean | null) | undefined;
     /** Indicates that identity match results should be included for all products in the report that contain identity information. Defaults to `false`. */
     include_identity_match?: (boolean | null) | undefined;
-    /** The Plaid Check products, versions, and options to generate for the report. */
+    /** Set to `true` to request an Embedded CRA Consent session. Defaults to `false`. */
+    is_embedded_cra_consent?: (boolean | null) | undefined;
+    /** The Plaid Check products, versions, and options to generate for the report. Required for `cra_prism` and `cra_ultrafico`. */
     products?: Plaid.CraReportProduct[] | undefined;
 }
 
@@ -28,6 +30,7 @@ export namespace LinkTokenCreateRequestCraReportParameter {
     export const Scope = {
         PlaidNetwork: "PLAID_NETWORK",
         ClientUser: "CLIENT_USER",
+        OnUs: "ON_US",
     } as const;
     export type Scope = (typeof Scope)[keyof typeof Scope];
 }

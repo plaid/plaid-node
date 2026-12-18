@@ -3,9 +3,9 @@
 import type * as Plaid from "../index.js";
 
 /**
- * The Base Report product at a given version. Base Report accepts no additional configuration today.
+ * Requests the given version of the Home Lending Insights product. Home Lending Insights accepts no additional configuration today.
  */
-export interface CraBaseReportProductConfig {
+export interface CraReportCreateHomeLendingInsightsProductConfig {
     version: Plaid.CraProductVersion;
     /** Accepts any additional properties */
     [key: string]: any;

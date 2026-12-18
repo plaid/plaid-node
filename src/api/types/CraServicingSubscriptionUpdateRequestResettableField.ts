@@ -3,6 +3,7 @@
 /** The name of a field that can be reset back to its default value. */
 export const CraServicingSubscriptionUpdateRequestResettableField = {
     Webhook: "webhook",
+    DaysRequested: "days_requested",
 } as const;
 export type CraServicingSubscriptionUpdateRequestResettableField =
     (typeof CraServicingSubscriptionUpdateRequestResettableField)[keyof typeof CraServicingSubscriptionUpdateRequestResettableField];

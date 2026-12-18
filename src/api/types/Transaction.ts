@@ -45,13 +45,13 @@ export interface Transaction {
      * This field replaces the `transaction_type` field.
      */
     payment_channel: Transaction.PaymentChannel;
-    personal_finance_category?: (Plaid.PersonalFinanceCategory | null) | undefined;
+    personal_finance_category: Plaid.PersonalFinanceCategory | null;
     business_finance_category?: (Plaid.BusinessFinanceCategory | null) | undefined;
     transaction_code: Plaid.TransactionCode | null;
     /** The URL of an icon associated with the primary personal finance category. The icon will always be a 100×100 pixel PNG file. */
     personal_finance_category_icon_url?: string | undefined;
     /** The counterparties present in the transaction. Counterparties, such as the merchant or the financial institution, are extracted by Plaid from the raw description. */
-    counterparties?: Plaid.TransactionCounterparty[] | undefined;
+    counterparties: Plaid.TransactionCounterparty[];
     /** A unique, stable, Plaid-generated ID that maps to the merchant. In the case of a merchant with multiple retail locations, this field will map to the broader merchant, not a specific location or store. */
     merchant_entity_id?: (string | null) | undefined;
     /** The merchant category code for the transaction, typically a four-digit [ISO 18245](https://www.iso.org/standard/33365.html) string. This field is in beta: it is populated primarily for card transactions, coverage varies by institution, and values are subject to change. */

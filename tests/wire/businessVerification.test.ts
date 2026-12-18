@@ -17,6 +17,7 @@ describe("BusinessVerificationClient", () => {
         const rawRequestBody = { business_verification_id: "busver_52xR9LKo77r1Np" };
         const rawResponseBody = {
             id: "busver_52xR9LKo77r1Np",
+            template: { id: "busvtmp_4FrXJvfQU3zGUR", version: 2 },
             client_user_id: "acme-widgets-sandbox-enriched-001",
             created_at: "2026-01-15T15:00:00Z",
             completed_at: "2026-01-15T15:00:10Z",
@@ -66,7 +67,6 @@ describe("BusinessVerificationClient", () => {
                         },
                     },
                 },
-                website: { summary: "no_data" },
                 tin: { summary: "match", tin_type: "ein" },
                 officers: { summary: "match" },
                 registered_agent: { summary: "no_data" },
@@ -224,32 +224,53 @@ describe("BusinessVerificationClient", () => {
                             edgar_url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001234567",
                         },
                     ],
+                    website_analysis: {
+                        status: "success",
+                        score: 85,
+                        address: { summary: "match" },
+                        phone_number: { summary: "no_input" },
+                        email_address: { summary: "no_input" },
+                        website: { summary: "match" },
+                        is_parked: "no",
+                        email_is_deliverable: "yes",
+                        website_build_status: "active",
+                        whois_record: {
+                            domain_created_at: "2000-01-15T00:00:00Z",
+                            domain_updated_at: "2025-06-10T00:00:00Z",
+                            domain_expires_at: "2026-06-15T00:00:00Z",
+                            registrar: "Example Registrar Inc",
+                        },
+                        ssl: { is_valid: "yes" },
+                        social_profiles: [
+                            {
+                                platform: "linkedin_company",
+                                url: "https://www.linkedin.com/company/acme-corporation",
+                                username: "acme-corporation",
+                                confidence: "high",
+                            },
+                        ],
+                        reviews: [
+                            {
+                                source: "yelp",
+                                url: "https://www.yelp.com/biz/acme-corporation-pawnee",
+                                confidence: "medium",
+                                rating: 4.5,
+                                review_count: 128,
+                                summary: "Customers praise the friendly staff and quick turnaround.",
+                                listed_phone_number: { number: "+13105550123" },
+                                listed_address: { full: "123 Main St, Anytown, CA 90210" },
+                                listed_website: "https://acme.example.com/",
+                            },
+                        ],
+                    },
                 },
             },
             risk_check: { status: "success", score: 84 },
-            digital_presence_check: {
-                status: "success",
-                score: 85,
-                address: { summary: "match" },
-                phone_number: { summary: "no_input" },
-                email_address: { summary: "no_input" },
-                website: { summary: "match" },
-                website_analysis: {
-                    is_parked: "no",
-                    email_is_deliverable: "yes",
-                    website_build_status: "active",
-                    whois_record: {
-                        domain_created_at: "2000-01-15T00:00:00Z",
-                        domain_updated_at: "2025-06-10T00:00:00Z",
-                        domain_expires_at: "2026-06-15T00:00:00Z",
-                        registrar: "Example Registrar Inc",
-                    },
-                    ssl: { is_valid: "yes" },
-                },
-            },
+            watchlist_screening: { status: "not_applicable", entity_watchlist_screening_id: null },
             request_id: "saKrIBuEB9qJZng",
             shareable_url:
                 "https://verify.plaid.com/verify/busver_52xR9LKo77r1Np?key=e004115db797f7cc3083bff3167cba30644ef630fb46f5b086cde6cc3b86a36f",
+            warnings: [{ warning_code: "TIN_VERIFICATION_UNAVAILABLE" }],
         };
 
         server
@@ -389,11 +410,13 @@ describe("BusinessVerificationClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
+            template_id: "busvtmp_4FrXJvfQU3zGUR",
             client_user_id: "your-db-id-3b24110",
             business: { name: "Acme Corporation", address: { street: "123 Main St.", city: "Pawnee", country: "US" } },
         };
         const rawResponseBody = {
             id: "busver_52xR9LKo77r1Np",
+            template: { id: "busvtmp_4FrXJvfQU3zGUR", version: 2 },
             client_user_id: "acme-widgets-sandbox-enriched-001",
             created_at: "2026-01-15T15:00:00Z",
             completed_at: null,
@@ -417,12 +440,118 @@ describe("BusinessVerificationClient", () => {
                 tin: "123456789",
                 officers: [{ name: "John Smith" }, { name: "Jane Doe" }],
             },
-            business_verification: null,
-            risk_check: null,
-            digital_presence_check: null,
+            business_verification: {
+                status: "waiting_for_prerequisite",
+                score: null,
+                name: { summary: "no_data" },
+                address: { summary: "no_data", validation: null },
+                tin: { summary: "no_data", tin_type: null },
+                officers: { summary: "no_data" },
+                registered_agent: { summary: "no_data" },
+                business_details: {
+                    name: null,
+                    alternative_names: ["Acme Widgets"],
+                    entity_type: null,
+                    incorporation_date: null,
+                    incorporation_jurisdiction: null,
+                    addresses: [
+                        {
+                            is_primary: true,
+                            street: "123 Main St.",
+                            street2: "Unit 42",
+                            city: "Pawnee",
+                            region: "IN",
+                            postal_code: "46001",
+                            country: "US",
+                            lat: 40.65,
+                            lon: -86.25,
+                            deliverability: {
+                                is_deliverable: true,
+                                is_cmra: false,
+                                residential_indicator: null,
+                                delivery_type: null,
+                            },
+                            sources: ["secretary_of_state"],
+                        },
+                    ],
+                    phone_numbers: [{ number: "+12345678909" }],
+                    email_addresses: [{ email_address: "business@example.com" }],
+                    websites: [{ url: "https://example.com" }],
+                    officers: [
+                        {
+                            name: "Leslie Knope",
+                            titles: ["President"],
+                            jurisdictions: ["IN"],
+                            sources: ["secretary_of_state"],
+                        },
+                    ],
+                    registrations: [
+                        {
+                            name: "Acme Corporation",
+                            file_number: "199005290001",
+                            jurisdiction: "IN",
+                            type: null,
+                            status: null,
+                            standing: "In Good Standing",
+                            issue_date: "1990-05-29",
+                            inactive_date: "1990-05-29",
+                            dissolution_date: "1990-05-29",
+                            address: {
+                                street: "123 Main St.",
+                                street2: "Unit 42",
+                                city: "Pawnee",
+                                region: "IN",
+                                postal_code: "46001",
+                                country: "US",
+                                lat: 40.65,
+                                lon: -86.25,
+                                deliverability: {
+                                    is_deliverable: true,
+                                    is_cmra: false,
+                                    residential_indicator: null,
+                                    delivery_type: null,
+                                },
+                            },
+                            registered_agent: {
+                                name: "Ron Swanson",
+                                address: {
+                                    street: "123 Main St.",
+                                    street2: "Unit 42",
+                                    city: "Pawnee",
+                                    region: "IN",
+                                    postal_code: "46001",
+                                    country: "US",
+                                    lat: 40.65,
+                                    lon: -86.25,
+                                    deliverability: {
+                                        is_deliverable: true,
+                                        is_cmra: false,
+                                        residential_indicator: null,
+                                        delivery_type: null,
+                                    },
+                                },
+                            },
+                            officers: [{ name: "Leslie Knope", titles: ["President"] }],
+                        },
+                    ],
+                    industry: { classification: null },
+                    sec_registrations: [
+                        {
+                            cik: "1234567",
+                            tickers: ["ACME"],
+                            exchanges: ["NYSE"],
+                            edgar_url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001234567",
+                        },
+                    ],
+                    website_analysis: null,
+                },
+            },
+            risk_check: { status: "waiting_for_prerequisite", score: null },
+            watchlist_screening: { status: "waiting_for_prerequisite", entity_watchlist_screening_id: null },
             request_id: "IhYw3R9KsL2f8Pq",
             shareable_url:
                 "https://verify.plaid.com/verify/busver_52xR9LKo77r1Np?key=e004115db797f7cc3083bff3167cba30644ef630fb46f5b086cde6cc3b86a36f",
+            warnings: [{ warning_code: "TIN_VERIFICATION_UNAVAILABLE" }],
         };
 
         server
@@ -435,6 +564,7 @@ describe("BusinessVerificationClient", () => {
             .build();
 
         const response = await client.businessVerification.create({
+            template_id: "busvtmp_4FrXJvfQU3zGUR",
             client_user_id: "your-db-id-3b24110",
             business: {
                 name: "Acme Corporation",
@@ -458,6 +588,7 @@ describe("BusinessVerificationClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
+            template_id: "x",
             client_user_id: "client_user_id",
             business: { name: "name", address: { street: "street", city: "city", country: "country" } },
         };
@@ -474,6 +605,7 @@ describe("BusinessVerificationClient", () => {
 
         await expect(async () => {
             return await client.businessVerification.create({
+                template_id: "x",
                 client_user_id: "client_user_id",
                 business: {
                     name: "name",
@@ -497,6 +629,7 @@ describe("BusinessVerificationClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
+            template_id: "x",
             client_user_id: "client_user_id",
             business: { name: "name", address: { street: "street", city: "city", country: "country" } },
         };
@@ -513,6 +646,7 @@ describe("BusinessVerificationClient", () => {
 
         await expect(async () => {
             return await client.businessVerification.create({
+                template_id: "x",
                 client_user_id: "client_user_id",
                 business: {
                     name: "name",
@@ -536,6 +670,7 @@ describe("BusinessVerificationClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
+            template_id: "x",
             client_user_id: "client_user_id",
             business: { name: "name", address: { street: "street", city: "city", country: "country" } },
         };
@@ -552,6 +687,7 @@ describe("BusinessVerificationClient", () => {
 
         await expect(async () => {
             return await client.businessVerification.create({
+                template_id: "x",
                 client_user_id: "client_user_id",
                 business: {
                     name: "name",
@@ -575,6 +711,7 @@ describe("BusinessVerificationClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = {
+            template_id: "x",
             client_user_id: "client_user_id",
             business: { name: "name", address: { street: "street", city: "city", country: "country" } },
         };
@@ -591,6 +728,7 @@ describe("BusinessVerificationClient", () => {
 
         await expect(async () => {
             return await client.businessVerification.create({
+                template_id: "x",
                 client_user_id: "client_user_id",
                 business: {
                     name: "name",

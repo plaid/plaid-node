@@ -12,9 +12,9 @@ export interface LiabilitiesObject {
     mortgage: Plaid.MortgageLiability[] | null;
     /** The student loan accounts returned. */
     student: Plaid.StudentLoan[] | null;
-    /** The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0. */
+    /** The closed-end loan accounts returned. This field is omitted when using plaid-python earlier than 13.0.0. */
     loan?: (Plaid.LoanLiability[] | null) | undefined;
-    /** The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0 or plaid-ruby earlier than 50.0.0. */
+    /** The line of credit accounts returned. This field is omitted when using plaid-python earlier than 13.0.0. */
     line_of_credit?: (Plaid.LineOfCreditLiability[] | null) | undefined;
     /** Accepts any additional properties */
     [key: string]: any;

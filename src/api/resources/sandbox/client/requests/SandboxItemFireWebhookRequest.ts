@@ -21,6 +21,7 @@ export namespace SandboxItemFireWebhookRequest {
     /** The webhook codes that can be fired by this test endpoint. */
     export const WebhookCode = {
         DefaultUpdate: "DEFAULT_UPDATE",
+        HistoricalUpdate: "HISTORICAL_UPDATE",
         NewAccountsAvailable: "NEW_ACCOUNTS_AVAILABLE",
         SmsMicrodepositsVerification: "SMS_MICRODEPOSITS_VERIFICATION",
         AuthorizationGranted: "AUTHORIZATION_GRANTED",
