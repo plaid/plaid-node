@@ -118,7 +118,7 @@ Note that the full error object includes the API configuration object, including
 
 ## Examples
 
-For more examples, see the [test suites](https://github.com/plaid/plaid-node/tree/master/test), [Quickstart](https://github.com/plaid/quickstart/tree/master/node), or [API Reference documentation](https://plaid.com/docs/api/).
+For more examples, see the [test suites](https://github.com/plaid/plaid-node/tree/master/legacy/tests), [Quickstart](https://github.com/plaid/quickstart/tree/master/node), or [API Reference documentation](https://plaid.com/docs/api/).
 
 Exchange a `public_token` from [Plaid Link][6] for a Plaid `access_token` and then
 retrieve account data:
@@ -130,13 +130,13 @@ const accounts_response = await plaidClient.accountsGet({ access_token });
 const accounts = accounts_response.data.accounts;
 ```
 
-Retrieve the last 100 transactions for a transactions user (new, recommended method):
+Retrieve the first page of transactions for a transactions user (new, recommended method):
 
 ```typescript
 const response = await plaidClient.transactionsSync({
   access_token
 });
-const transactions = response.data.transactions;
+const transactions = response.data.added;
 ```
 
 Retrieve the transactions for a transactions user for the last thirty days (using the older method):
@@ -287,7 +287,7 @@ app.listen(port, () => {
 
 ### 9.0.0 or later to latest
 
-Migrating from version 9.0.0 or later of the library to a recent version should involve very minor integration changes. Many customers will not need to make changes to their integrations at all. To see a list of all potentially-breaking changes since your current version, see the [client library changelog](https://github.com/plaid/plaid-node/blob/master/CHANGELOG.md) and search for "Breaking changes in this version". Breaking changes are annotated at the top of each major version header.
+Migrating from version 9.0.0 or later of the library to a recent version should involve very minor integration changes. Many customers will not need to make changes to their integrations at all. To see a list of all potentially-breaking changes since your current version, see the [client library changelog](https://github.com/plaid/plaid-node/blob/master/CHANGELOG.md) and search for "Breaking".
 
 ### Pre-9.0.0 to latest
 

@@ -4,7 +4,7 @@
 .gitattributes
 legacy/
 
-# Maintained by Plaid in the internal SDK mirror, as in plaid-go.
+# Maintained in this repo, not generated.
 README.md
 CHANGELOG.md
 MIGRATION.md
